@@ -9,7 +9,7 @@
 - [x] Verify pnpm installation (v8.5.1).
 - [x] Create a pnpm workspace (`apps/`, `packages/`, and root configuration).
 - [x] Initialize NestJS project.
-- [ ] Start PostgreSQL with Docker Compose.
+- [x] Start PostgreSQL with Docker Compose and verify database connectivity.
 - [ ] Install and configure Drizzle.
 
 ### Phase 2: Feature Development (Vertical Slices)
