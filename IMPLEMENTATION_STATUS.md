@@ -2,8 +2,12 @@
 
 ### Phase 1: Development Environment
 
+- [x] Verify Git installation (v2.45.2).
 - [x] Initialize the Git repository.
-- [ ] Create a pnpm workspace.
+- [x] Connect to the GitHub repository and push the initial commit.
+- [x] Verify Node.js installation (v24.20.0).
+- [x] Verify pnpm installation (v8.5.1).
+- [x] Create a pnpm workspace (`apps/`, `packages/`, and root configuration).
 - [ ] Initialize NestJS.
 - [ ] Start PostgreSQL with Docker Compose.
 - [ ] Install and configure Drizzle.

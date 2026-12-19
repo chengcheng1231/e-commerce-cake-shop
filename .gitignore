@@ -1,4 +1,4 @@
-/Screenshot*.png
+node_modules/
 
 # Local environment and credentials
 .env
