@@ -8,12 +8,7 @@
 - [x] Verify Node.js installation (v24.20.0).
 - [x] Verify pnpm installation (v8.5.1).
 - [x] Create a pnpm workspace (`apps/`, `packages/`, and root configuration).
-- [x] Verify NestJS CLI compatibility (v12.0.15).
-- [x] Initialize NestJS project in `apps/backend/`.
-- [x] Install backend dependencies.
-- [x] Configure Oxlint to disallow explicit `any` and verify lint passes.
-- [x] Simplify backend documentation and retain NestJS agent guidance.
-- [ ] Run and verify the NestJS API locally.
+- [x] Initialize NestJS project.
 - [ ] Start PostgreSQL with Docker Compose.
 - [ ] Install and configure Drizzle.
 
