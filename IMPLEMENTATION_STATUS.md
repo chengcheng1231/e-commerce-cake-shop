@@ -1,0 +1,83 @@
+# Implementation Status
+
+### Phase 1: Development Environment
+
+- [x] Initialize the Git repository.
+- [ ] Create a pnpm workspace.
+- [ ] Initialize NestJS.
+- [ ] Start PostgreSQL with Docker Compose.
+- [ ] Install and configure Drizzle.
+
+### Phase 2: Feature Development (Vertical Slices)
+
+#### 2.1 Product Catalog
+
+- [ ] Design the `products` table (Drizzle).
+- [ ] Design the `product_images` table (Drizzle).
+- [ ] Design the `product_variants` table (Drizzle).
+- [ ] Generate an entity relationship diagram (KES Schema Visualizer).
+- [ ] Run database migrations (Drizzle Kit).
+- [ ] Populate test data (Drizzle Seed).
+- [ ] Build product list and detail APIs (NestJS).
+- [ ] Initialize the frontend (Next.js + TypeScript).
+- [ ] Build product list and detail pages (Next.js).
+- [ ] Connect product query APIs (Fetch API).
+- [ ] Backend tests (Jest + Supertest).
+- [ ] Frontend tests (Vitest + React Testing Library).
+- [ ] End-to-end tests (Playwright).
+
+#### 2.2 Shopping Cart
+
+- [ ] Implement shopping cart functionality; details pending.
+
+#### 2.3 Delivery Fee Calculation
+
+- [ ] Implement delivery fee calculation; details pending.
+
+#### 2.4 Order Creation
+
+- [ ] Implement order creation; details pending.
+
+#### 2.5 Payment Integration
+
+- [ ] Implement payment integration; details pending.
+
+#### 2.6 Custom Cake Inquiry
+
+- [ ] Implement custom inquiries, including multiple reference images and the quote/payment-link flow (later priority).
+
+#### 2.7 Product Management
+
+- [ ] Implement admin product management; details pending.
+
+#### 2.8 Order Management
+
+- [ ] Implement admin order management; details pending.
+
+### Phase 3: Deployment & Operations
+
+- [ ] Provision a VPS (Ubuntu 24.04 LTS); provider selection pending.
+- [ ] Containerize the application (Dockerfile + Docker Compose).
+- [ ] Configure the reverse proxy (Nginx).
+- [ ] Set up automated deployment (GitHub Actions).
+- [ ] Configure the domain and DNS (Cloudflare).
+- [ ] Configure HTTPS certificates (Let's Encrypt + Certbot).
+- [ ] Set up image storage (Cloudflare R2).
+- [ ] Automate database backups (pg_dump + cron + R2).
+- [ ] Test database restoration (pg_restore).
+- [ ] Set up system monitoring (Prometheus + Grafana).
+- [ ] Set up website availability monitoring (UptimeRobot).
+- [ ] Run load tests (k6).
+- [ ] Launch production (requires the project owner's separate authorization).
+
+### Planned Resource Optimizations — Later
+
+- [ ] Serve Next.js static exports through Nginx.
+- [ ] Run production builds in CI/CD.
+- [ ] Limit PostgreSQL memory usage and database connections.
+- [ ] Limit concurrent image compression tasks.
+
+### Other Pending Items
+
+- [ ] Gallery categories.
+- [ ] Traffic analytics (later priority).

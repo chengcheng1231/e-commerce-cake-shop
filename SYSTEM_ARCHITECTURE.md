@@ -1,0 +1,33 @@
+# System Architecture
+
+## Planned Technology Stack
+
+| Item | Technology |
+| --- | --- |
+| Frontend | Next.js + TypeScript |
+| Backend | NestJS + TypeScript |
+| Database | PostgreSQL |
+| ORM | Drizzle |
+| Database Visualization | KES Schema Visualizer |
+| Package Manager | pnpm |
+| Local Environment | Docker Compose |
+| Image Storage | Cloudflare R2 |
+| Migrations / Seed Data | Drizzle Kit / Drizzle Seed |
+| Backend Tests | Jest + Supertest |
+| Frontend Tests | Vitest + React Testing Library |
+| End-to-End / Load Tests | Playwright / k6 |
+| Deployment | Ubuntu 24.04 LTS, Docker Compose, Nginx, GitHub Actions |
+| DNS / HTTPS | Cloudflare / Let's Encrypt + Certbot |
+| Database Backups / Restore | pg_dump + cron + R2 / pg_restore |
+| Monitoring | Prometheus + Grafana, UptimeRobot |
+
+- Backend: NestJS + TypeScript. Chosen for its clear module and layering conventions (Modules, Controllers, and Services)
+- Hosting provider: Oracle Cloud, DigitalOcean, or LiftUpHosting; final selection pending.
+
+## Planned Optimizations — Implement Later
+
+- Serve Next.js static exports through Nginx.
+- Run production builds in CI/CD.
+- Limit PostgreSQL memory usage and database connections.
+- Store and serve images through Cloudflare R2.
+- Limit concurrent image compression tasks.
