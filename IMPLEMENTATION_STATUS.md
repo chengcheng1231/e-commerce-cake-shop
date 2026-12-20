@@ -19,17 +19,27 @@
 
 ### Phase 2: Feature Development (Vertical Slices)
 
-#### 2.1 Category Management
+#### 2.1 Admin Authentication
+
+- [ ] Database Schema.
+- [ ] Shared API Types.
+- [ ] Admin API (login, logout, identity, authentication, and authorization).
+- [ ] Storefront API (not applicable).
+- [ ] API Testing.
+- [ ] Admin Integration.
+- [ ] Storefront Integration (not applicable).
+
+#### 2.2 Category Management
 
 - [x] Database Schema (schema, initial migration, ERD, and seed data).
 - [x] Shared API Types (`Category` and error responses).
-- [ ] Admin API (CRUD, authentication, and authorization).
+- [ ] Admin API (category list implemented and verified; remaining CRUD and authentication/authorization pending).
 - [ ] Storefront API.
 - [ ] API Testing.
 - [ ] Admin Integration.
 - [ ] Storefront Integration.
 
-#### 2.2 Product Catalog
+#### 2.3 Product Catalog
 
 - [x] Database Schema (schema, initial migration, ERD, and seed data).
 - [x] Shared API Types (`Product` and error responses).
@@ -39,7 +49,7 @@
 - [ ] Admin Integration (if applicable).
 - [ ] Storefront Integration (if applicable).
 
-#### 2.3 Shopping Cart
+#### 2.4 Shopping Cart
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
@@ -49,7 +59,7 @@
 - [ ] Admin Integration (if applicable).
 - [ ] Storefront Integration (if applicable).
 
-#### 2.4 Delivery Fee Calculation
+#### 2.5 Delivery Fee Calculation
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
@@ -59,7 +69,7 @@
 - [ ] Admin Integration (if applicable).
 - [ ] Storefront Integration (if applicable).
 
-#### 2.5 Order Creation
+#### 2.6 Order Creation
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
@@ -69,7 +79,7 @@
 - [ ] Admin Integration (if applicable).
 - [ ] Storefront Integration (if applicable).
 
-#### 2.6 Payment Integration
+#### 2.7 Payment Integration
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
@@ -79,7 +89,7 @@
 - [ ] Admin Integration (if applicable).
 - [ ] Storefront Integration (if applicable).
 
-#### 2.7 Custom Cake Inquiry (later priority)
+#### 2.8 Custom Cake Inquiry (later priority)
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
@@ -89,7 +99,7 @@
 - [ ] Admin Integration (if applicable).
 - [ ] Storefront Integration (if applicable).
 
-#### 2.8 Order Management
+#### 2.9 Order Management
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
