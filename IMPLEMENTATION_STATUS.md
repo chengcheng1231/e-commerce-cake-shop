@@ -19,17 +19,27 @@
 
 ### Phase 2: Feature Development (Vertical Slices)
 
-#### 2.1 Product Catalog
+#### 2.1 Category Management
 
 - [x] Database Schema (schema, initial migration, ERD, and seed data).
-- [x] Shared API Types (`Category`, `Product`, and error responses).
+- [x] Shared API Types (`Category` and error responses).
+- [ ] Admin API (CRUD, authentication, and authorization).
+- [ ] Storefront API.
+- [ ] API Testing.
+- [ ] Admin Integration.
+- [ ] Storefront Integration.
+
+#### 2.2 Product Catalog
+
+- [x] Database Schema (schema, initial migration, ERD, and seed data).
+- [x] Shared API Types (`Product` and error responses).
 - [ ] Admin API (CRUD, authentication, and authorization).
 - [ ] Storefront API (product list complete; detail pending).
 - [ ] API Testing.
 - [ ] Admin Integration (if applicable).
 - [ ] Storefront Integration (if applicable).
 
-#### 2.2 Shopping Cart
+#### 2.3 Shopping Cart
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
@@ -39,7 +49,7 @@
 - [ ] Admin Integration (if applicable).
 - [ ] Storefront Integration (if applicable).
 
-#### 2.3 Delivery Fee Calculation
+#### 2.4 Delivery Fee Calculation
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
@@ -49,7 +59,7 @@
 - [ ] Admin Integration (if applicable).
 - [ ] Storefront Integration (if applicable).
 
-#### 2.4 Order Creation
+#### 2.5 Order Creation
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
@@ -59,7 +69,7 @@
 - [ ] Admin Integration (if applicable).
 - [ ] Storefront Integration (if applicable).
 
-#### 2.5 Payment Integration
+#### 2.6 Payment Integration
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
@@ -69,7 +79,7 @@
 - [ ] Admin Integration (if applicable).
 - [ ] Storefront Integration (if applicable).
 
-#### 2.6 Custom Cake Inquiry (later priority)
+#### 2.7 Custom Cake Inquiry (later priority)
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
@@ -79,7 +89,7 @@
 - [ ] Admin Integration (if applicable).
 - [ ] Storefront Integration (if applicable).
 
-#### 2.7 Order Management
+#### 2.8 Order Management
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
