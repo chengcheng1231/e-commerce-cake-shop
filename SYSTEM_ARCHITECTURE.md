@@ -4,7 +4,8 @@
 
 | Item | Technology |
 | --- | --- |
-| Frontend | Next.js + TypeScript |
+| Storefront | `Next.js` + `TypeScript` |
+| Admin | `React` + `Vite` + `TypeScript` |
 | Backend | NestJS + TypeScript |
 | Database | PostgreSQL |
 | ORM | Drizzle |
@@ -23,6 +24,21 @@
 
 - Backend: NestJS + TypeScript. Chosen for its clear module and layering conventions (Modules, Controllers, and Services)
 - Hosting provider: Oracle Cloud, DigitalOcean, or LiftUpHosting; final selection pending.
+
+## Workspace Structure
+
+```text
+apps/
+├── storefront/   # Customer storefront
+├── admin/        # Store management dashboard
+└── backend/      # Shared NestJS API
+packages/
+└── shared/       # Shared API request and response types
+```
+
+Both frontend applications use the same backend API and can be hosted on the same VPS through Nginx. The admin uses a Vite SPA because it does not require SEO or server-side rendering.
+
+Public endpoints use the `/api` prefix. Admin endpoints use `/api/admin` and require admin authentication and authorization.
 
 ## Planned Optimizations — Implement Later
 

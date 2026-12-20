@@ -21,47 +21,73 @@
 
 #### 2.1 Product Catalog
 
-- [ ] Design the `products` table (Drizzle).
-- [ ] Design the `product_images` table (Drizzle).
-- [ ] Design the `product_variants` table (Drizzle).
-- [ ] Generate an entity relationship diagram (KES Schema Visualizer).
-- [ ] Run database migrations (Drizzle Kit).
-- [ ] Populate test data (Drizzle Seed).
-- [ ] Build product list and detail APIs (NestJS).
-- [ ] Initialize the frontend (Next.js + TypeScript).
-- [ ] Build product list and detail pages (Next.js).
-- [ ] Connect product query APIs (Fetch API).
-- [ ] Backend tests (`Vitest` + `Supertest`).
-- [ ] Frontend tests (Vitest + React Testing Library).
-- [ ] End-to-end tests (Playwright).
+- [x] Database Schema (schema, initial migration, ERD, and seed data).
+- [ ] Shared API Types (product list types complete; detail types pending).
+- [ ] Admin API (CRUD, authentication, and authorization).
+- [ ] Storefront API (product list complete; detail pending).
+- [ ] API Testing.
+- [ ] Admin Integration (if applicable).
+- [ ] Storefront Integration (if applicable).
 
 #### 2.2 Shopping Cart
 
-- [ ] Implement shopping cart functionality; details pending.
+- [ ] Database Schema.
+- [ ] Shared API Types.
+- [ ] Admin API (if applicable).
+- [ ] Storefront API (if applicable).
+- [ ] API Testing.
+- [ ] Admin Integration (if applicable).
+- [ ] Storefront Integration (if applicable).
 
 #### 2.3 Delivery Fee Calculation
 
-- [ ] Implement delivery fee calculation; details pending.
+- [ ] Database Schema.
+- [ ] Shared API Types.
+- [ ] Admin API (if applicable).
+- [ ] Storefront API (if applicable).
+- [ ] API Testing.
+- [ ] Admin Integration (if applicable).
+- [ ] Storefront Integration (if applicable).
 
 #### 2.4 Order Creation
 
-- [ ] Implement order creation; details pending.
+- [ ] Database Schema.
+- [ ] Shared API Types.
+- [ ] Admin API (if applicable).
+- [ ] Storefront API (if applicable).
+- [ ] API Testing.
+- [ ] Admin Integration (if applicable).
+- [ ] Storefront Integration (if applicable).
 
 #### 2.5 Payment Integration
 
-- [ ] Implement payment integration; details pending.
+- [ ] Database Schema.
+- [ ] Shared API Types.
+- [ ] Admin API (if applicable).
+- [ ] Storefront API (if applicable).
+- [ ] API Testing.
+- [ ] Admin Integration (if applicable).
+- [ ] Storefront Integration (if applicable).
 
-#### 2.6 Custom Cake Inquiry
+#### 2.6 Custom Cake Inquiry (later priority)
 
-- [ ] Implement custom inquiries, including multiple reference images and the quote/payment-link flow (later priority).
+- [ ] Database Schema.
+- [ ] Shared API Types.
+- [ ] Admin API (if applicable).
+- [ ] Storefront API (if applicable).
+- [ ] API Testing.
+- [ ] Admin Integration (if applicable).
+- [ ] Storefront Integration (if applicable).
 
-#### 2.7 Product Management
+#### 2.7 Order Management
 
-- [ ] Implement admin product management; details pending.
-
-#### 2.8 Order Management
-
-- [ ] Implement admin order management; details pending.
+- [ ] Database Schema.
+- [ ] Shared API Types.
+- [ ] Admin API (if applicable).
+- [ ] Storefront API (if applicable).
+- [ ] API Testing.
+- [ ] Admin Integration (if applicable).
+- [ ] Storefront Integration (if applicable).
 
 ### Phase 3: Deployment & Operations
 
