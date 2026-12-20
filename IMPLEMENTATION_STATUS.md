@@ -22,7 +22,7 @@
 #### 2.1 Product Catalog
 
 - [x] Database Schema (schema, initial migration, ERD, and seed data).
-- [ ] Shared API Types (product list types complete; detail types pending).
+- [x] Shared API Types (`Category`, `Product`, and error responses).
 - [ ] Admin API (CRUD, authentication, and authorization).
 - [ ] Storefront API (product list complete; detail pending).
 - [ ] API Testing.
