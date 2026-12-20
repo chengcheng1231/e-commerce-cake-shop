@@ -5,12 +5,14 @@
 - [x] Verify Git installation (v2.45.2).
 - [x] Initialize the Git repository.
 - [x] Connect to the GitHub repository and push the initial commit.
-- [x] Verify Node.js installation (v24.20.0).
+- [x] Verify `Node.js` installation (v24.20.0).
 - [x] Verify pnpm installation (v8.5.1).
 - [x] Create a pnpm workspace (`apps/`, `packages/`, and root configuration).
-- [x] Initialize NestJS project.
-- [x] Start PostgreSQL with Docker Compose and verify database connectivity.
-- [ ] Install and configure Drizzle.
+- [x] Initialize `NestJS` project.
+- [x] Install `@nestjs/config` for centralized configuration, validation, and easier testing through dependency injection.
+- [x] Start `PostgreSQL` with Docker Compose and verify database connectivity.
+- [x] Install and configure `pg` to connect NestJS to PostgreSQL.
+- [x] Install and configure `Drizzle` as an ORM between NestJS and `pg` for type-safe SQL queries and data mapping.
 
 ### Phase 2: Feature Development (Vertical Slices)
 
