@@ -13,7 +13,7 @@
 | Local Environment | Docker Compose |
 | Image Storage | Cloudflare R2 |
 | Migrations / Seed Data | Drizzle Kit / Drizzle Seed |
-| Backend Tests | Jest + Supertest |
+| Backend Tests | `Vitest` + `Supertest` |
 | Frontend Tests | Vitest + React Testing Library |
 | End-to-End / Load Tests | Playwright / k6 |
 | Deployment | Ubuntu 24.04 LTS, Docker Compose, Nginx, GitHub Actions |

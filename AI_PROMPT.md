@@ -23,3 +23,5 @@
 
 4. After completing work, briefly record what was actually completed in `IMPLEMENTATION_STATUS.md` and update any changed item statuses. Planning or documenting a feature does not mean it has been implemented.
 
+5. Format technical terms, package names, file names, and code identifiers using inline code (backticks).
+
