@@ -8,7 +8,7 @@ import { ConfigService } from '@nestjs/config';
 import { OAuth2Client } from 'google-auth-library';
 import { createHash, randomBytes } from 'node:crypto';
 import type { AdminUser } from '@cake-shop/shared';
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, eq, gt, isNull } from 'drizzle-orm';
 import { DatabaseService } from '../database/database.service.js';
 import { adminSessions, adminUsers } from '../database/schema/auth.schema.js';
 
@@ -123,6 +123,43 @@ export class AuthService {
     });
 
     return { sessionToken, expiresAt };
+  }
+
+  async validateSession(sessionToken: string | undefined): Promise<AdminUser> {
+    // Reject missing or malformed session tokens with HTTP 401.
+    if (!sessionToken || !/^[a-f0-9]{64}$/.test(sessionToken)) {
+      throw new UnauthorizedException('Invalid or expired session');
+    }
+
+    // Hash the cookie token to match the hash stored in the database.
+    const tokenHash = this.hashSessionToken(sessionToken);
+    // Retrieve the administrator associated with the session.
+    const [admin] = await this.databaseService.db
+      .select({
+        id: adminUsers.id,
+        email: adminUsers.email,
+        name: adminUsers.name,
+      })
+      .from(adminSessions)
+      .innerJoin(adminUsers, eq(adminSessions.adminUserId, adminUsers.id))
+      .where(
+        and(
+          // The session token must match an existing session.
+          eq(adminSessions.tokenHash, tokenHash),
+          // Expired sessions are rejected.
+          gt(adminSessions.expiresAt, new Date()),
+          // Disabled administrator accounts are rejected.
+          eq(adminUsers.isActive, true),
+        ),
+      );
+
+    // Unknown tokens, expired sessions, and disabled accounts return HTTP 401.
+    if (!admin) {
+      throw new UnauthorizedException('Invalid or expired session');
+    }
+
+    // A valid session returns the authenticated administrator's identity.
+    return admin;
   }
 
   private hashSessionToken(sessionToken: string): string {

@@ -23,7 +23,7 @@
 
 - [x] Database Schema (`admin_users` and `admin_sessions`; migration applied).
 - [x] Shared API Types.
-- [ ] Admin API (Google login, admin account setup, and session creation implemented; logout, session verification, and guards pending).
+- [ ] Admin API (Google login, admin account setup, session creation and validation implemented; logout and guards pending).
 - [ ] Storefront API (not applicable).
 - [ ] API Testing.
 - [ ] Admin Integration.
