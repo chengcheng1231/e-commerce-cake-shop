@@ -3,6 +3,8 @@
   "private": true,
   "packageManager": "pnpm@8.5.1",
   "scripts": {
-    "dev:admin": "pnpm --parallel --filter admin --filter backend run dev"
+    "dev:admin": "pnpm --parallel --filter admin --filter backend run dev",
+    "dev:storefront": "pnpm --parallel --filter storefront --filter backend run dev",
+    "lint": "pnpm -r run lint"
   }
 }

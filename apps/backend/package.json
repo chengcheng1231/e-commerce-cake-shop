@@ -19,7 +19,7 @@
     "dev": "pnpm start:dev",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
-    "lint": "oxlint --type-aware src/ test/",
+    "lint": "oxlint --type-aware src/ test/ drizzle.config.ts vitest.config.ts vitest.config.e2e.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",

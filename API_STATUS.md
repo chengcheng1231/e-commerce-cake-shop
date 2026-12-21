@@ -6,10 +6,10 @@
 | 2.1 Admin Authentication | Auth | `POST` | `/api/admin/auth/logout` | — | `204 No Content` | Implemented |
 | 2.1 Admin Authentication | Auth | `GET` | `/api/admin/auth/me` | — | `MeResponse` | Implemented |
 | 2.2 Category Management | Category | `GET` | `/api/admin/categories` | — | `CategoryListResponse` | Implemented (`AuthGuard` protected) |
-| 2.2 Category Management | Category | `POST` | `/api/admin/categories` | `CreateCategoryRequest` | `CategoryResponse` | Pending |
-| 2.2 Category Management | Category | `PATCH` | `/api/admin/categories/:id` | `UpdateCategoryRequest` | `CategoryResponse` | Pending |
-| 2.2 Category Management | Category | `DELETE` | `/api/admin/categories/:id` | — | `204 No Content` | Pending |
-| 2.2 Category Management | Category | `GET` | `/api/categories` | — | `CategoryListResponse` | Pending |
+| 2.2 Category Management | Category | `POST` | `/api/admin/categories` | `CreateCategoryRequest` | `CategoryResponse` | Implemented |
+| 2.2 Category Management | Category | `PATCH` | `/api/admin/categories/:id` | `UpdateCategoryRequest` | `CategoryResponse` | Implemented |
+| 2.2 Category Management | Category | `DELETE` | `/api/admin/categories/:id` | — | `204 No Content` | Implemented |
+| 2.2 Category Management | Category | `GET` | `/api/categories` | — | `CategoryListResponse` | Implemented |
 | 2.3 Product Catalog | Product | `GET` | `/api/admin/products` | — | `AdminProductListResponse` | Pending |
 | 2.3 Product Catalog | Product | `GET` | `/api/admin/products/:id` | — | `AdminProductDetailResponse` | Pending |
 | 2.3 Product Catalog | Product | `POST` | `/api/admin/products` | `CreateProductRequest` | `AdminProductDetailResponse` | Pending |

@@ -1,0 +1,74 @@
+.categories-panel {
+  max-width: 60rem;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #25302a;
+}
+.category-form {
+  padding: 1.25rem;
+  border: 1px solid #d7ddd8;
+  border-radius: 0.5rem;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 34rem;
+}
+.category-form h3,
+.category-hint {
+  margin: 0;
+}
+.category-form label {
+  display: grid;
+  gap: 0.25rem;
+}
+.category-form input {
+  padding: 0.55rem;
+  border: 1px solid #a9b5ac;
+  border-radius: 0.25rem;
+  font: inherit;
+}
+.category-hint {
+  color: #526158;
+  font-size: 0.9rem;
+}
+.category-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.categories-panel button {
+  font: inherit;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #a9b5ac;
+  border-radius: 0.25rem;
+  background: white;
+  cursor: pointer;
+}
+.categories-panel button[type='submit'] {
+  background: #314e3c;
+  color: white;
+  border-color: #314e3c;
+}
+.categories-panel button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.category-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+.categories-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.categories-panel th,
+.categories-panel td {
+  text-align: left;
+  padding: 0.7rem;
+  border-bottom: 1px solid #d7ddd8;
+  overflow-wrap: anywhere;
+}
+.category-error {
+  color: #8e2626;
+}
