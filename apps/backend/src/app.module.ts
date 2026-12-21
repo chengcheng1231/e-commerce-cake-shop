@@ -6,6 +6,7 @@ import { AppService } from './app.service.js';
 import { DatabaseModule } from './database/database.module.js';
 import { ProductsModule } from './products/products.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 const configModule = await ConfigModule.forRoot({ isGlobal: true });
 const appKey = process.env.OBSERVE_APP_KEY;
@@ -29,6 +30,7 @@ export const observeInstrument = observeEnabled ? ObserveInstrument : undefined;
       : []),
     ProductsModule,
     CategoriesModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
