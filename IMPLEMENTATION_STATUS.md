@@ -41,7 +41,7 @@
 
 - [x] Database Schema (schema, initial migration, ERD, and seed data).
 - [x] Shared API Types (`Product` and error responses).
-- [ ] Admin API & Testing (CRUD, authentication, and authorization).
+- [ ] Admin API & Testing (list and authentication complete; detail, create, update, and delete pending).
 - [ ] Storefront API & Testing (product list complete; detail and testing pending).
 - [ ] Admin Page.
 - [ ] Admin API Integration & Testing.

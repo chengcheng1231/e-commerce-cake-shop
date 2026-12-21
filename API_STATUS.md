@@ -10,7 +10,7 @@
 | 2.2 Category Management | Category | `PATCH` | `/api/admin/categories/:id` | `UpdateCategoryRequest` | `CategoryResponse` | Implemented |
 | 2.2 Category Management | Category | `DELETE` | `/api/admin/categories/:id` | — | `204 No Content` | Implemented |
 | 2.2 Category Management | Category | `GET` | `/api/categories` | — | `CategoryListResponse` | Implemented |
-| 2.3 Product Catalog | Product | `GET` | `/api/admin/products` | — | `AdminProductListResponse` | Pending |
+| 2.3 Product Catalog | Product | `GET` | `/api/admin/products` | — | `AdminProductListResponse` | Implemented |
 | 2.3 Product Catalog | Product | `GET` | `/api/admin/products/:id` | — | `AdminProductDetailResponse` | Pending |
 | 2.3 Product Catalog | Product | `POST` | `/api/admin/products` | `CreateProductRequest` | `AdminProductDetailResponse` | Pending |
 | 2.3 Product Catalog | Product | `PATCH` | `/api/admin/products/:id` | `UpdateProductRequest` | `AdminProductDetailResponse` | Pending |
