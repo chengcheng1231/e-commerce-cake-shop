@@ -31,22 +31,25 @@ function App() {
     return () => controller.abort()
   }, [])
 
-  const handleLoginSuccess = useCallback(async (response: GoogleLoginRequest) => {
-    if (signingIn.current) return
-    signingIn.current = true
-    setPending(true)
-    setError('')
+  const handleLoginSuccess = useCallback(
+    async (response: GoogleLoginRequest) => {
+      if (signingIn.current) return
+      signingIn.current = true
+      setPending(true)
+      setError('')
 
-    try {
-      const user = await loginWithGoogle(response)
-      setAdmin(user)
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : en.auth.signInFailed)
-    } finally {
-      signingIn.current = false
-      setPending(false)
-    }
-  }, [])
+      try {
+        const user = await loginWithGoogle(response)
+        setAdmin(user)
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : en.auth.signInFailed)
+      } finally {
+        signingIn.current = false
+        setPending(false)
+      }
+    },
+    [],
+  )
 
   const handleLogout = async () => {
     setPending(true)
@@ -62,6 +65,11 @@ function App() {
     }
   }
 
+  const handleSessionExpired = useCallback(() => {
+    setAdmin(null)
+    setError(en.auth.sessionExpired)
+  }, [])
+
   return (
     <main>
       <h1>{en.app.title}</h1>
@@ -75,16 +83,29 @@ function App() {
               admin ? (
                 <Navigate to="/dashboard" replace />
               ) : (
-                <LoginPage pending={pending} error={error} onLogin={handleLoginSuccess} onError={setError} />
+                <LoginPage
+                  pending={pending}
+                  error={error}
+                  onLogin={handleLoginSuccess}
+                  onError={setError}
+                />
               )
             }
           />
           <Route element={<ProtectedRoute admin={admin} />}>
             <Route
               path="/dashboard"
-              element={admin && (
-                <DashboardPage admin={admin} pending={pending} error={error} onLogout={handleLogout} />
-              )}
+              element={
+                admin && (
+                  <DashboardPage
+                    admin={admin}
+                    pending={pending}
+                    error={error}
+                    onLogout={handleLogout}
+                    onSessionExpired={handleSessionExpired}
+                  />
+                )
+              }
             />
           </Route>
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
