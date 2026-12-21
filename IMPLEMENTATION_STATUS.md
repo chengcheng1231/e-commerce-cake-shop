@@ -36,8 +36,6 @@
 - [x] Storefront API & Testing (public category list).
 - [x] Admin Page (dashboard category management panel).
 - [x] Admin API Integration & Testing.
-- [x] Storefront Page (`Next.js` category browsing).
-- [x] Storefront API Integration & Testing.
 
 #### 2.3 Product Catalog
 
@@ -47,8 +45,8 @@
 - [ ] Storefront API & Testing (product list complete; detail and testing pending).
 - [ ] Admin Page.
 - [ ] Admin API Integration & Testing.
-- [ ] Storefront Page.
-- [ ] Storefront API Integration & Testing.
+- [ ] Storefront Page (`Next.js` project initialized; product browsing and category filtering pending).
+- [ ] Storefront API Integration & Testing (product and category APIs).
 
 #### 2.4 Shopping Cart
 
