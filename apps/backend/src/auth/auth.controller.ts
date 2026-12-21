@@ -2,15 +2,29 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Get,
+  Header,
   HttpCode,
   Post,
   Req,
   Res,
+  UnauthorizedException,
   UnsupportedMediaTypeException,
+  UseGuards,
 } from '@nestjs/common';
-import type { GoogleLoginRequest, LoginResponse } from '@cake-shop/shared';
+import type {
+  GoogleLoginRequest,
+  LoginResponse,
+  MeResponse,
+} from '@cake-shop/shared';
 import type { Request, Response } from 'express';
 import { AuthService } from './auth.service.js';
+import { AuthGuard, type AdminRequest } from './auth.guard.js';
+import {
+  readSessionToken,
+  SESSION_COOKIE_NAME,
+  sessionCookieOptions,
+} from './session-cookie.js';
 
 @Controller('admin/auth')
 export class AuthController {
@@ -35,15 +49,23 @@ export class AuthController {
       admin.id,
     );
 
-    response.cookie('admin_session', sessionToken, {
-      httpOnly: true,
-      secure: process.env.COOKIE_SECURE !== 'false',
-      sameSite: 'strict',
-      path: '/api/admin',
+    response.cookie(SESSION_COOKIE_NAME, sessionToken, {
+      ...sessionCookieOptions(),
       expires: expiresAt,
     });
     response.setHeader('Cache-Control', 'no-store');
 
     return admin;
+  }
+
+  @Get('me')
+  @UseGuards(AuthGuard)
+  @Header('Cache-Control', 'no-store')
+  me(@Req() request: AdminRequest): MeResponse {
+    if (!request.admin) {
+      throw new UnauthorizedException('Invalid or expired session');
+    }
+
+    return request.admin;
   }
 }
