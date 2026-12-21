@@ -68,4 +68,16 @@ export class AuthController {
 
     return request.admin;
   }
+
+  @Post('logout')
+  @HttpCode(204)
+  @Header('Cache-Control', 'no-store')
+  async logout(
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ): Promise<void> {
+    // Revoke the session before clearing the browser cookie.
+    await this.authService.revokeSession(readSessionToken(request));
+    response.clearCookie(SESSION_COOKIE_NAME, sessionCookieOptions());
+  }
 }

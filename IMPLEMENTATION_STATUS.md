@@ -23,7 +23,7 @@
 
 - [x] Database Schema (`admin_users` and `admin_sessions`; migration applied).
 - [x] Shared API Types.
-- [ ] Admin API (Google login, admin account setup, session creation and validation implemented; logout and guards pending).
+- [x] Admin API (Google login, admin account setup, session creation and validation, `AuthGuard`, current admin endpoint, and logout).
 - [ ] Storefront API (not applicable).
 - [ ] API Testing.
 - [ ] Admin Integration.
@@ -33,7 +33,7 @@
 
 - [x] Database Schema (schema, initial migration, ERD, and seed data).
 - [x] Shared API Types (`Category` and error responses).
-- [ ] Admin API (category list implemented and verified; remaining CRUD and authentication/authorization pending).
+- [ ] Admin API (category list implemented and protected by `AuthGuard`; remaining CRUD pending).
 - [ ] Storefront API.
 - [ ] API Testing.
 - [ ] Admin Integration.

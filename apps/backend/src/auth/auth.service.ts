@@ -162,6 +162,18 @@ export class AuthService {
     return admin;
   }
 
+  async revokeSession(sessionToken: string | undefined): Promise<void> {
+    // Allow logout to succeed even when the session is already absent.
+    if (!sessionToken || !/^[a-f0-9]{64}$/.test(sessionToken)) {
+      return;
+    }
+
+    const tokenHash = this.hashSessionToken(sessionToken);
+    await this.databaseService.db
+      .delete(adminSessions)
+      .where(eq(adminSessions.tokenHash, tokenHash));
+  }
+
   private hashSessionToken(sessionToken: string): string {
     return createHash('sha256').update(sessionToken).digest('hex');
   }
