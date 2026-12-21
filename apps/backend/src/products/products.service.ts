@@ -7,7 +7,7 @@ import {
   categories,
   productImages,
   productVariants,
-} from '../database/schema.js';
+} from '../database/schema/index.js';
 
 @Injectable()
 export class ProductsService {

@@ -8,12 +8,7 @@ import {
   check,
   index,
 } from 'drizzle-orm/pg-core';
-
-export const categories = pgTable('categories', {
-  id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
-  name: varchar('name', { length: 100 }).notNull(),
-  slug: varchar('slug', { length: 100 }).notNull().unique(),
-});
+import { categories } from './categories.schema.js';
 
 export const products = pgTable('products', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),

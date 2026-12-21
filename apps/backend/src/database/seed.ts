@@ -11,7 +11,7 @@ import {
   productVariants,
   productOptionGroups,
   productOptionValues,
-} from './schema.js';
+} from './schema/index.js';
 
 const sampleProducts = [
   {
