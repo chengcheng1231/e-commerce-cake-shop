@@ -1,3 +1,4 @@
+import { ERROR_MESSAGES } from '../common/messages/errors.js';
 import {
   ConflictException,
   Injectable,
@@ -33,7 +34,7 @@ export class CategoriesService {
       .returning();
 
     if (!category) {
-      throw new ConflictException('Category slug already exists');
+      throw new ConflictException(ERROR_MESSAGES.category.slugConflict);
     }
 
     return category;
@@ -51,7 +52,7 @@ export class CategoriesService {
         .returning();
 
       if (!category) {
-        throw new NotFoundException('Category not found');
+        throw new NotFoundException(ERROR_MESSAGES.category.notFound);
       }
 
       return category;
@@ -63,7 +64,7 @@ export class CategoriesService {
         error.cause.code === '23505' &&
         error.cause.constraint === 'categories_slug_unique'
       ) {
-        throw new ConflictException('Category slug already exists');
+        throw new ConflictException(ERROR_MESSAGES.category.slugConflict);
       }
       throw error;
     }
@@ -77,7 +78,7 @@ export class CategoriesService {
         .returning({ id: categories.id });
 
       if (!category) {
-        throw new NotFoundException('Category not found');
+        throw new NotFoundException(ERROR_MESSAGES.category.notFound);
       }
     } catch (error) {
       // Preserve products that still reference this category.
@@ -87,9 +88,7 @@ export class CategoriesService {
         error.cause.code === '23503' &&
         error.cause.constraint === 'products_category_id_categories_id_fk'
       ) {
-        throw new ConflictException(
-          'Category is assigned to one or more products',
-        );
+        throw new ConflictException(ERROR_MESSAGES.category.inUse);
       }
       throw error;
     }

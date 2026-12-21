@@ -1,3 +1,4 @@
+import { ERROR_MESSAGES } from '../common/messages/errors.js';
 import {
   ForbiddenException,
   Injectable,
@@ -26,7 +27,9 @@ export class AuthService {
   async verifyGoogleCredential(credential: string) {
     const clientId = this.configService.get<string>('GOOGLE_CLIENT_ID')?.trim();
     if (!clientId) {
-      throw new ServiceUnavailableException('Google sign-in is not configured');
+      throw new ServiceUnavailableException(
+        ERROR_MESSAGES.auth.googleNotConfigured,
+      );
     }
 
     const ticket = await this.googleClient
@@ -35,12 +38,16 @@ export class AuthService {
         audience: clientId,
       })
       .catch(() => {
-        throw new UnauthorizedException('Invalid Google credential');
+        throw new UnauthorizedException(
+          ERROR_MESSAGES.auth.invalidGoogleCredential,
+        );
       });
 
     const payload = ticket.getPayload();
     if (!payload?.sub || !payload.email || payload.email_verified !== true) {
-      throw new UnauthorizedException('Google identity could not be verified');
+      throw new UnauthorizedException(
+        ERROR_MESSAGES.auth.googleIdentityUnverified,
+      );
     }
 
     return {
@@ -73,7 +80,7 @@ export class AuthService {
     const boundAdmin = await findBoundAdmin();
     if (boundAdmin) {
       if (!boundAdmin.isActive) {
-        throw new ForbiddenException('Admin access denied');
+        throw new ForbiddenException(ERROR_MESSAGES.auth.adminAccessDenied);
       }
       return {
         id: boundAdmin.id,
@@ -84,7 +91,7 @@ export class AuthService {
 
     // First sign-in can bind only an active, pre-authorized unbound account.
     if (!identity.emailAuthoritative) {
-      throw new ForbiddenException('Admin access denied');
+      throw new ForbiddenException(ERROR_MESSAGES.auth.adminAccessDenied);
     }
 
     const [newlyBoundAdmin] = await db
@@ -102,7 +109,7 @@ export class AuthService {
     // A concurrent sign-in by the same Google account may have bound it first.
     const admin = newlyBoundAdmin ?? (await findBoundAdmin());
     if (!admin?.isActive) {
-      throw new ForbiddenException('Admin access denied');
+      throw new ForbiddenException(ERROR_MESSAGES.auth.adminAccessDenied);
     }
 
     return { id: admin.id, email: admin.email, name: admin.name };
@@ -128,7 +135,7 @@ export class AuthService {
   async validateSession(sessionToken: string | undefined): Promise<AdminUser> {
     // Reject missing or malformed session tokens with HTTP 401.
     if (!sessionToken || !/^[a-f0-9]{64}$/.test(sessionToken)) {
-      throw new UnauthorizedException('Invalid or expired session');
+      throw new UnauthorizedException(ERROR_MESSAGES.auth.invalidSession);
     }
 
     // Hash the cookie token to match the hash stored in the database.
@@ -155,7 +162,7 @@ export class AuthService {
 
     // Unknown tokens, expired sessions, and disabled accounts return HTTP 401.
     if (!admin) {
-      throw new UnauthorizedException('Invalid or expired session');
+      throw new UnauthorizedException(ERROR_MESSAGES.auth.invalidSession);
     }
 
     // A valid session returns the authenticated administrator's identity.

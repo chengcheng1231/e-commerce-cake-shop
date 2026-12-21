@@ -1,3 +1,4 @@
+import { ERROR_MESSAGES } from '../common/messages/errors.js';
 import {
   BadRequestException,
   Body,
@@ -33,7 +34,7 @@ export class AdminCategoriesController {
   @Post()
   create(@Body() body: CreateCategoryRequest): Promise<CategoryResponse> {
     if (typeof body?.name !== 'string' || typeof body?.slug !== 'string') {
-      throw new BadRequestException('Name and slug are required');
+      throw new BadRequestException(ERROR_MESSAGES.category.missingFields);
     }
 
     return this.categoriesService.create({
@@ -57,7 +58,7 @@ export class AdminCategoriesController {
       changes.slug = this.validateSlug(body.slug);
     }
     if (changes.name === undefined && changes.slug === undefined) {
-      throw new BadRequestException('At least one category field is required');
+      throw new BadRequestException(ERROR_MESSAGES.category.emptyUpdate);
     }
 
     return this.categoriesService.update(id, changes);
@@ -72,16 +73,14 @@ export class AdminCategoriesController {
 
   private validateId(id: number): void {
     if (id < 1 || id > 2147483647) {
-      throw new BadRequestException('Invalid category ID');
+      throw new BadRequestException(ERROR_MESSAGES.category.invalidId);
     }
   }
 
   private validateName(value: unknown): string {
     const name = typeof value === 'string' ? value.trim() : '';
     if (!name || Array.from(name).length > 100 || name.includes('\0')) {
-      throw new BadRequestException(
-        'Name must be between 1 and 100 characters',
-      );
+      throw new BadRequestException(ERROR_MESSAGES.category.invalidName);
     }
     return name;
   }
@@ -89,9 +88,7 @@ export class AdminCategoriesController {
   private validateSlug(value: unknown): string {
     const slug = typeof value === 'string' ? value.trim() : '';
     if (slug.length > 100 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-      throw new BadRequestException(
-        'Slug must contain lowercase letters, numbers, or hyphens and be at most 100 characters',
-      );
+      throw new BadRequestException(ERROR_MESSAGES.category.invalidSlug);
     }
 
     return slug;

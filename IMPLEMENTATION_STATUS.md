@@ -17,6 +17,7 @@
 - [x] Configure `Drizzle Kit` and migration commands for database schema versioning (v1, v2, etc.).
 - [x] Configure optional `NestJS Observe` for request tracing, application logs, performance metrics, and error monitoring.
 - [x] Configure type-aware `Oxlint` to reject deprecated APIs across the workspace.
+- [x] Centralize backend API error messages in `common/messages/errors.ts`.
 
 ### Phase 2: Feature Development (Vertical Slices)
 

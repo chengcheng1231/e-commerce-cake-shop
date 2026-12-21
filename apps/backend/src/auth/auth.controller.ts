@@ -1,3 +1,4 @@
+import { ERROR_MESSAGES } from '../common/messages/errors.js';
 import {
   BadRequestException,
   Body,
@@ -38,10 +39,12 @@ export class AuthController {
     @Res({ passthrough: true }) response: Response,
   ): Promise<LoginResponse> {
     if (!request.is('application/json')) {
-      throw new UnsupportedMediaTypeException('Expected application/json');
+      throw new UnsupportedMediaTypeException(ERROR_MESSAGES.auth.expectedJson);
     }
     if (typeof body?.credential !== 'string' || !body.credential.trim()) {
-      throw new BadRequestException('Google credential is required');
+      throw new BadRequestException(
+        ERROR_MESSAGES.auth.googleCredentialRequired,
+      );
     }
 
     const admin = await this.authService.authorizeAdmin(body.credential);
@@ -63,7 +66,7 @@ export class AuthController {
   @Header('Cache-Control', 'no-store')
   me(@Req() request: AdminRequest): MeResponse {
     if (!request.admin) {
-      throw new UnauthorizedException('Invalid or expired session');
+      throw new UnauthorizedException(ERROR_MESSAGES.auth.invalidSession);
     }
 
     return request.admin;
