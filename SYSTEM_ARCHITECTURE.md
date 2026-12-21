@@ -40,6 +40,8 @@ Both frontend applications use the same backend API and can be hosted on the sam
 
 Public endpoints use the `/api` prefix. Admin endpoints use `/api/admin` and require admin authentication and authorization.
 
+Admin authentication uses Google sign-in with pre-authorized accounts, server-side sessions, and HTTP-only cookies. The first verified sign-in binds the Google subject identifier to the authorized account.
+
 ## Planned Optimizations — Implement Later
 
 - Serve Next.js static exports through Nginx.

@@ -21,9 +21,9 @@
 
 #### 2.1 Admin Authentication
 
-- [ ] Database Schema.
-- [ ] Shared API Types.
-- [ ] Admin API (login, logout, identity, authentication, and authorization).
+- [x] Database Schema (`admin_users` and `admin_sessions`; migration applied).
+- [x] Shared API Types.
+- [ ] Admin API (Google login, admin account setup, and session creation implemented; logout, session verification, and guards pending).
 - [ ] Storefront API (not applicable).
 - [ ] API Testing.
 - [ ] Admin Integration.
