@@ -24,6 +24,8 @@ export const ERROR_MESSAGES = {
   },
   product: {
     invalidId: 'Invalid product ID',
+    invalidField: (field: string, reason: string) =>
+      `${field || 'product'}: ${reason}`,
     notFound: 'Product not found',
   },
 } as const;

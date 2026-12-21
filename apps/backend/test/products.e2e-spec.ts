@@ -3,6 +3,7 @@ import type { INestApplication } from '@nestjs/common';
 import type {
   AdminProductDetailResponse,
   AdminProductListResponse,
+  CreateProductRequest,
   Category,
   ProductListResponse,
 } from '@cake-shop/shared';
@@ -10,6 +11,7 @@ import { randomUUID } from 'node:crypto';
 import { eq, inArray } from 'drizzle-orm';
 import request from 'supertest';
 import type { App } from 'supertest/types.js';
+import { ProductsService } from '../src/products/products.service.js';
 import { AppModule } from '../src/app.module.js';
 import { AuthService } from '../src/auth/auth.service.js';
 import { configureApp } from '../src/configure-app.js';
@@ -336,6 +338,147 @@ describe('Product Catalog (e2e)', () => {
     expect(response.body).toMatchObject({
       statusCode: 404,
       message: 'Product not found',
+    });
+  });
+
+  describe('POST /api/admin/products', () => {
+    function payload(): CreateProductRequest {
+      return {
+        categoryId: category.id,
+        name: 'New cake ' + randomUUID(),
+        description: 'Cake',
+        isActive: true,
+        images: [
+          { imageUrl: 'https://example.com/b.png', sortOrder: 1 },
+          { imageUrl: 'https://example.com/a.png', sortOrder: 0 },
+        ],
+        variants: [
+          { name: 'Small', price: 7000 },
+          { name: 'Large', price: 12000 },
+        ],
+        optionGroups: [
+          {
+            name: 'Extras',
+            minSelections: 0,
+            maxSelections: 1,
+            values: [{ name: 'Plaque', extraPrice: 500 }],
+          },
+          {
+            name: 'Dietary',
+            minSelections: 0,
+            maxSelections: 1,
+            values: [{ name: 'Nut-free', extraPrice: 0 }],
+          },
+        ],
+      };
+    }
+
+    function post(body: object) {
+      return request(app.getHttpServer())
+        .post(ADMIN_ENDPOINT)
+        .set('Cookie', cookie)
+        .send(body);
+    }
+
+    it('requires an admin session', async () => {
+      await request(app.getHttpServer())
+        .post(ADMIN_ENDPOINT)
+        .send(payload())
+        .expect(401);
+    });
+
+    it('persists nested records and returns the same detail as GET', async () => {
+      const input = payload();
+      const response = await post(input).expect(201);
+      const created: AdminProductDetailResponse = response.body;
+      productIds.push(created.id);
+      groupIds.push(...created.optionGroups.map((group) => group.id));
+      const id = expect.any(Number);
+      expect(created).toEqual({
+        id,
+        category,
+        name: input.name,
+        description: input.description,
+        isActive: true,
+        images: input.images.reverse().map((image) => ({ ...image, id })),
+        variants: input.variants.map((variant) => ({ ...variant, id })),
+        optionGroups: input.optionGroups.map((group) => ({
+          ...group,
+          id,
+          values: group.values.map((value) => ({ ...value, id })),
+        })),
+      });
+      await request(app.getHttpServer())
+        .get(`${ADMIN_ENDPOINT}/${created.id}`)
+        .set('Cookie', cookie)
+        .expect(200, created);
+    });
+
+    it('keeps drafts with empty collections off the storefront', async () => {
+      const response = await post({
+        ...payload(),
+        isActive: false,
+        images: [],
+        variants: [],
+        optionGroups: [],
+      }).expect(201);
+      const created: AdminProductDetailResponse = response.body;
+      productIds.push(created.id);
+      expect(created).toMatchObject({
+        isActive: false,
+        images: [],
+        variants: [],
+        optionGroups: [],
+      });
+      await request(app.getHttpServer())
+        .get(`${STOREFRONT_ENDPOINT}/${created.id}`)
+        .expect(404);
+    });
+
+    it('reports invalid field paths without saving the product', async () => {
+      const input = payload();
+      input.images[0].imageUrl = 'invalid';
+      input.variants[0].price = -1;
+      input.optionGroups[0].minSelections = 2;
+      input.optionGroups[1].values[0].extraPrice = 0.5;
+      const response = await post(input).expect(400);
+      expect(response.body).toMatchObject({
+        message: expect.arrayContaining([
+          expect.stringContaining('images.0.imageUrl'),
+          expect.stringContaining('variants.0.price'),
+          expect.stringContaining('optionGroups.0.maxSelections'),
+          expect.stringContaining('optionGroups.1.values.0.extraPrice'),
+        ]),
+      });
+      expect(
+        await database.db
+          .select()
+          .from(products)
+          .where(eq(products.name, input.name)),
+      ).toEqual([]);
+    });
+
+    it('rejects a missing category', async () => {
+      const response = await post({
+        ...payload(),
+        categoryId: 2147483647,
+      }).expect(404);
+      expect(response.body).toMatchObject({ message: 'Category not found' });
+    });
+
+    // Bypass HTTP validation to trigger a real database constraint after earlier inserts.
+    it('rolls back the transaction if the last option value fails', async () => {
+      const input = payload();
+      input.optionGroups[1].values[0].extraPrice = -1;
+      await expect(
+        app.get(ProductsService).create(input),
+      ).rejects.toMatchObject({ cause: { code: '23514' } });
+      expect(
+        await database.db
+          .select()
+          .from(products)
+          .where(eq(products.name, input.name)),
+      ).toEqual([]);
     });
   });
 });

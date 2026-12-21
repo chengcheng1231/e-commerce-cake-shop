@@ -12,7 +12,7 @@
 | 2.2 Category Management | Category | `GET` | `/api/categories` | — | `CategoryListResponse` | Implemented |
 | 2.3 Product Catalog | Product | `GET` | `/api/admin/products` | — | `AdminProductListResponse` | Implemented |
 | 2.3 Product Catalog | Product | `GET` | `/api/admin/products/:id` | — | `AdminProductDetailResponse` | Implemented |
-| 2.3 Product Catalog | Product | `POST` | `/api/admin/products` | `CreateProductRequest` | `AdminProductDetailResponse` | Pending |
+| 2.3 Product Catalog | Product | `POST` | `/api/admin/products` | `CreateProductRequest` | `AdminProductDetailResponse` | Implemented |
 | 2.3 Product Catalog | Product | `PATCH` | `/api/admin/products/:id` | `UpdateProductRequest` | `AdminProductDetailResponse` | Pending |
 | 2.3 Product Catalog | Product | `DELETE` | `/api/admin/products/:id` | — | `204 No Content` | Pending |
 | 2.3 Product Catalog | Product | `GET` | `/api/products` | — | `ProductListResponse` | Implemented |
