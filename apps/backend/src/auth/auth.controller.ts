@@ -13,11 +13,8 @@ import {
   UnsupportedMediaTypeException,
   UseGuards,
 } from '@nestjs/common';
-import type {
-  GoogleLoginRequest,
-  LoginResponse,
-  MeResponse,
-} from '@cake-shop/shared';
+import type { LoginResponse, MeResponse } from '@cake-shop/shared';
+import { googleLoginSchema } from '@cake-shop/shared/schemas/auth';
 import type { Request, Response } from 'express';
 import { AuthService } from './auth.service.js';
 import { AuthGuard, type AdminRequest } from './auth.guard.js';
@@ -34,20 +31,21 @@ export class AuthController {
   @Post('google')
   @HttpCode(200)
   async login(
-    @Body() body: GoogleLoginRequest,
+    @Body() body: unknown,
     @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
   ): Promise<LoginResponse> {
     if (!request.is('application/json')) {
       throw new UnsupportedMediaTypeException(ERROR_MESSAGES.auth.expectedJson);
     }
-    if (typeof body?.credential !== 'string' || !body.credential.trim()) {
+    const result = googleLoginSchema.safeParse(body);
+    if (!result.success) {
       throw new BadRequestException(
         ERROR_MESSAGES.auth.googleCredentialRequired,
       );
     }
 
-    const admin = await this.authService.authorizeAdmin(body.credential);
+    const admin = await this.authService.authorizeAdmin(result.data.credential);
     const { sessionToken, expiresAt } = await this.authService.createSession(
       admin.id,
     );

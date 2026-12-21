@@ -1,4 +1,9 @@
 import {
+  ADMIN_EMAIL_MAX_LENGTH,
+  ADMIN_NAME_MAX_LENGTH,
+  ADMIN_GOOGLE_SUB_MAX_LENGTH,
+} from '@cake-shop/shared/constants/auth';
+import {
   pgTable,
   integer,
   varchar,
@@ -11,9 +16,13 @@ import {
 
 export const adminUsers = pgTable('admin_users', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
-  email: varchar('email', { length: 255 }).notNull().unique(),
-  googleSub: varchar('google_sub', { length: 255 }).unique(),
-  name: varchar('name', { length: 100 }).notNull(),
+  email: varchar('email', { length: ADMIN_EMAIL_MAX_LENGTH })
+    .notNull()
+    .unique(),
+  googleSub: varchar('google_sub', {
+    length: ADMIN_GOOGLE_SUB_MAX_LENGTH,
+  }).unique(),
+  name: varchar('name', { length: ADMIN_NAME_MAX_LENGTH }).notNull(),
   isActive: boolean('is_active').notNull().default(true),
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()

@@ -1,7 +1,3 @@
-export interface GoogleLoginRequest {
-  credential: string;
-}
-
 export interface AdminUser {
   id: number;
   email: string;

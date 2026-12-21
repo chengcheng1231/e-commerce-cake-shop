@@ -1,3 +1,7 @@
+import {
+  ADMIN_EMAIL_MAX_LENGTH,
+  ADMIN_NAME_MAX_LENGTH,
+} from '@cake-shop/shared/constants/auth';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
@@ -26,11 +30,16 @@ async function createAdmin(): Promise<void> {
     input.close();
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 255) {
+  if (
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    email.length > ADMIN_EMAIL_MAX_LENGTH
+  ) {
     throw new Error('Enter a valid Google email address.');
   }
-  if (!name || name.length > 100) {
-    throw new Error('Display name must contain 1 to 100 characters.');
+  if (!name || name.length > ADMIN_NAME_MAX_LENGTH) {
+    throw new Error(
+      `Display name must contain 1 to ${ADMIN_NAME_MAX_LENGTH} characters.`,
+    );
   }
 
   const app = await NestFactory.createApplicationContext(CreateAdminModule, {

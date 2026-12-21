@@ -24,7 +24,7 @@
 #### 2.1 Admin Authentication
 
 - [x] Database Schema (`admin_users` and `admin_sessions`; migration applied).
-- [x] Shared API Types.
+- [x] Shared API Types (`Zod` validation for Google login).
 - [x] Admin API & Testing (Google login, session lifecycle, `AuthGuard`, and account provisioning).
 - [x] Admin Page (login and dashboard).
 - [x] Admin API Integration & Testing (Google sign-in, session restoration, logout, and protected routes).
