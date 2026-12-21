@@ -1,3 +1,7 @@
+import {
+  PRODUCT_NAME_MAX_LENGTH,
+  PRODUCT_OPTION_NAME_MAX_LENGTH,
+} from '@cake-shop/shared/constants/product';
 import { sql } from 'drizzle-orm';
 import {
   pgTable,
@@ -15,7 +19,7 @@ export const products = pgTable('products', {
   categoryId: integer('category_id')
     .notNull()
     .references(() => categories.id),
-  name: varchar('name', { length: 200 }).notNull(),
+  name: varchar('name', { length: PRODUCT_NAME_MAX_LENGTH }).notNull(),
   description: text('description').notNull(),
   isActive: boolean('is_active').notNull().default(false),
 });
@@ -43,7 +47,7 @@ export const productVariants = pgTable(
     productId: integer('product_id')
       .notNull()
       .references(() => products.id),
-    name: varchar('name', { length: 100 }).notNull(),
+    name: varchar('name', { length: PRODUCT_OPTION_NAME_MAX_LENGTH }).notNull(),
     // Prices are stored in cents (AUD).
     price: integer('price').notNull(),
   },
@@ -60,7 +64,7 @@ export const productOptionGroups = pgTable(
     productId: integer('product_id')
       .notNull()
       .references(() => products.id),
-    name: varchar('name', { length: 100 }).notNull(),
+    name: varchar('name', { length: PRODUCT_OPTION_NAME_MAX_LENGTH }).notNull(),
     minSelections: integer('min_selections').notNull().default(0),
     maxSelections: integer('max_selections').notNull().default(1),
   },
@@ -80,7 +84,7 @@ export const productOptionValues = pgTable(
     groupId: integer('group_id')
       .notNull()
       .references(() => productOptionGroups.id),
-    name: varchar('name', { length: 100 }).notNull(),
+    name: varchar('name', { length: PRODUCT_OPTION_NAME_MAX_LENGTH }).notNull(),
     // Additional price in cents (AUD).
     extraPrice: integer('extra_price').notNull().default(0),
   },

@@ -1,0 +1,2 @@
+export const PRODUCT_NAME_MAX_LENGTH = 200;
+export const PRODUCT_OPTION_NAME_MAX_LENGTH = 100;

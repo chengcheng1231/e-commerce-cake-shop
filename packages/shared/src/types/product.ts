@@ -1,3 +1,9 @@
+import type {
+  ProductImageInput,
+  ProductOptionGroupInput,
+  ProductOptionValueInput,
+  ProductVariantInput,
+} from "../schemas/product.js";
 import type { Category } from "./category.js";
 
 export interface ProductListItem {
@@ -10,30 +16,6 @@ export interface ProductListItem {
   minPrice: number | null;
   /** Maximum variant price in AUD cents. */
   maxPrice: number | null;
-}
-
-export interface ProductImageInput {
-  imageUrl: string;
-  sortOrder: number;
-}
-
-export interface ProductVariantInput {
-  name: string;
-  /** Price in AUD cents. */
-  price: number;
-}
-
-export interface ProductOptionValueInput {
-  name: string;
-  /** Additional price in AUD cents. */
-  extraPrice: number;
-}
-
-export interface ProductOptionGroupInput {
-  name: string;
-  minSelections: number;
-  maxSelections: number;
-  values: ProductOptionValueInput[];
 }
 
 export interface ProductImage extends ProductImageInput {
@@ -70,29 +52,6 @@ export interface AdminProductListItem extends ProductListItem {
 
 export interface AdminProductDetail extends ProductDetail {
   isActive: boolean;
-}
-
-export interface CreateProductRequest {
-  categoryId: number;
-  name: string;
-  description: string;
-  isActive: boolean;
-  images: ProductImageInput[];
-  variants: ProductVariantInput[];
-  optionGroups: ProductOptionGroupInput[];
-}
-
-export interface UpdateProductRequest {
-  categoryId?: number;
-  name?: string;
-  description?: string;
-  isActive?: boolean;
-  images?: (ProductImageInput & { id?: number })[];
-  variants?: (ProductVariantInput & { id?: number })[];
-  optionGroups?: (Omit<ProductOptionGroupInput, "values"> & {
-    id?: number;
-    values: (ProductOptionValueInput & { id?: number })[];
-  })[];
 }
 
 export type ProductListResponse = ProductListItem[];
