@@ -4,9 +4,16 @@
   "private": true,
   "type": "module",
   "types": "./src/index.ts",
+  "scripts": {
+    "lint": "oxlint --type-aware src/"
+  },
   "exports": {
     ".": {
       "types": "./src/index.ts"
     }
+  },
+  "devDependencies": {
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.1.2000"
   }
 }
