@@ -1,5 +1,14 @@
-import { Controller, Get, UseGuards } from '@nestjs/common';
-import type { AdminProductListResponse } from '@cake-shop/shared';
+import {
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  UseGuards,
+} from '@nestjs/common';
+import type {
+  AdminProductDetailResponse,
+  AdminProductListResponse,
+} from '@cake-shop/shared';
 import { AuthGuard } from '../auth/auth.guard.js';
 import { ProductsService } from './products.service.js';
 
@@ -11,5 +20,12 @@ export class AdminProductsController {
   @Get()
   findAll(): Promise<AdminProductListResponse> {
     return this.productsService.findAllAdmin();
+  }
+
+  @Get(':id')
+  findOne(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<AdminProductDetailResponse> {
+    return this.productsService.findOneAdmin(id);
   }
 }
