@@ -32,7 +32,7 @@
 #### 2.2 Category Management
 
 - [x] Database Schema (schema, initial migration, ERD, and seed data).
-- [x] Shared API Types (`Category` and error responses).
+- [x] Shared API Types (`Zod` validation for category creation and updates, shared field limits, and error responses).
 - [x] Admin API & Testing (CRUD, permissions, validation, and conflict handling).
 - [x] Storefront API & Testing (public category list).
 - [x] Admin Page (dashboard category management panel).

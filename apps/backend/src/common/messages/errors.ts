@@ -1,3 +1,7 @@
+import {
+  CATEGORY_NAME_MAX_LENGTH,
+  CATEGORY_SLUG_MAX_LENGTH,
+} from '@cake-shop/shared/constants/category';
 export const ERROR_MESSAGES = {
   auth: {
     expectedJson: 'Expected application/json',
@@ -12,9 +16,8 @@ export const ERROR_MESSAGES = {
     missingFields: 'Name and slug are required',
     emptyUpdate: 'At least one category field is required',
     invalidId: 'Invalid category ID',
-    invalidName: 'Name must be between 1 and 100 characters',
-    invalidSlug:
-      'Slug must contain lowercase letters, numbers, or hyphens and be at most 100 characters',
+    invalidName: `Name must be between 1 and ${CATEGORY_NAME_MAX_LENGTH} characters`,
+    invalidSlug: `Slug must contain lowercase letters, numbers, or hyphens and be at most ${CATEGORY_SLUG_MAX_LENGTH} characters`,
     slugConflict: 'Category slug already exists',
     notFound: 'Category not found',
     inUse: 'Category is assigned to one or more products',

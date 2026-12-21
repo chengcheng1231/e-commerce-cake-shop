@@ -9,7 +9,9 @@
   },
   "exports": {
     "./constants/auth": "./src/constants/auth.ts",
+    "./constants/category": "./src/constants/category.ts",
     "./schemas/auth": "./src/schemas/auth.ts",
+    "./schemas/category": "./src/schemas/category.ts",
     "./constants/product": "./src/constants/product.ts",
     "./schemas/product": "./src/schemas/product.ts",
     ".": {

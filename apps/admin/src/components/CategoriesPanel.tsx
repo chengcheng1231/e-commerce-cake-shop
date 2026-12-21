@@ -1,3 +1,4 @@
+import { CATEGORY_NAME_MAX_LENGTH, CATEGORY_SLUG_MAX_LENGTH } from '@cake-shop/shared/constants/category'
 import { useCallback, useEffect, useState } from 'react'
 import type { SubmitEvent } from 'react'
 import type { Category, CreateCategoryRequest } from '@cake-shop/shared'
@@ -128,7 +129,7 @@ export function CategoriesPanel({ onSessionExpired }: CategoriesPanelProps) {
           {text.name}
           <input
             required
-            maxLength={100}
+            maxLength={CATEGORY_NAME_MAX_LENGTH}
             value={form.name}
             disabled={pending}
             onChange={(event) => setForm({ ...form, name: event.target.value })}
@@ -138,7 +139,7 @@ export function CategoriesPanel({ onSessionExpired }: CategoriesPanelProps) {
           {text.slug}
           <input
             required
-            maxLength={100}
+            maxLength={CATEGORY_SLUG_MAX_LENGTH}
             value={form.slug}
             disabled={pending}
             onChange={(event) => setForm({ ...form, slug: event.target.value })}

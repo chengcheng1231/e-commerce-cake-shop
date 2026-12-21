@@ -12,12 +12,12 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import type {
-  CategoryListResponse,
-  CategoryResponse,
-  CreateCategoryRequest,
-  UpdateCategoryRequest,
-} from '@cake-shop/shared';
+import type { CategoryListResponse, CategoryResponse } from '@cake-shop/shared';
+import {
+  categoryIdSchema,
+  createCategorySchema,
+  updateCategorySchema,
+} from '@cake-shop/shared/schemas/category';
 import { CategoriesService } from './categories.service.js';
 import { AuthGuard } from '../auth/auth.guard.js';
 
@@ -32,36 +32,39 @@ export class AdminCategoriesController {
   }
 
   @Post()
-  create(@Body() body: CreateCategoryRequest): Promise<CategoryResponse> {
-    if (typeof body?.name !== 'string' || typeof body?.slug !== 'string') {
-      throw new BadRequestException(ERROR_MESSAGES.category.missingFields);
+  create(@Body() body: unknown): Promise<CategoryResponse> {
+    const result = createCategorySchema.safeParse(body);
+    if (!result.success) {
+      const { issues } = result.error;
+      if (issues.some((issue) => issue.code === 'invalid_type')) {
+        throw new BadRequestException(ERROR_MESSAGES.category.missingFields);
+      }
+      throw new BadRequestException(
+        issues[0].path[0] === 'name'
+          ? ERROR_MESSAGES.category.invalidName
+          : ERROR_MESSAGES.category.invalidSlug,
+      );
     }
-
-    return this.categoriesService.create({
-      name: this.validateName(body.name),
-      slug: this.validateSlug(body.slug),
-    });
+    return this.categoriesService.create(result.data);
   }
 
   @Patch(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
-    @Body() body: UpdateCategoryRequest,
+    @Body() body: unknown,
   ): Promise<CategoryResponse> {
     this.validateId(id);
 
-    const changes: UpdateCategoryRequest = {};
-    if (body?.name !== undefined) {
-      changes.name = this.validateName(body.name);
-    }
-    if (body?.slug !== undefined) {
-      changes.slug = this.validateSlug(body.slug);
-    }
-    if (changes.name === undefined && changes.slug === undefined) {
+    const result = updateCategorySchema.safeParse(body);
+    if (!result.success) {
+      const field = result.error.issues[0].path[0];
+      if (field === 'name')
+        throw new BadRequestException(ERROR_MESSAGES.category.invalidName);
+      if (field === 'slug')
+        throw new BadRequestException(ERROR_MESSAGES.category.invalidSlug);
       throw new BadRequestException(ERROR_MESSAGES.category.emptyUpdate);
     }
-
-    return this.categoriesService.update(id, changes);
+    return this.categoriesService.update(id, result.data);
   }
 
   @Delete(':id')
@@ -72,25 +75,8 @@ export class AdminCategoriesController {
   }
 
   private validateId(id: number): void {
-    if (id < 1 || id > 2147483647) {
+    if (!categoryIdSchema.safeParse(id).success) {
       throw new BadRequestException(ERROR_MESSAGES.category.invalidId);
     }
-  }
-
-  private validateName(value: unknown): string {
-    const name = typeof value === 'string' ? value.trim() : '';
-    if (!name || Array.from(name).length > 100 || name.includes('\0')) {
-      throw new BadRequestException(ERROR_MESSAGES.category.invalidName);
-    }
-    return name;
-  }
-
-  private validateSlug(value: unknown): string {
-    const slug = typeof value === 'string' ? value.trim() : '';
-    if (slug.length > 100 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-      throw new BadRequestException(ERROR_MESSAGES.category.invalidSlug);
-    }
-
-    return slug;
   }
 }
