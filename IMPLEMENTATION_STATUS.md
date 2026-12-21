@@ -16,6 +16,7 @@
 - [x] Create an empty database `schema.ts`.
 - [x] Configure `Drizzle Kit` and migration commands for database schema versioning (v1, v2, etc.).
 - [x] Configure optional `NestJS Observe` for request tracing, application logs, performance metrics, and error monitoring.
+- [x] Configure type-aware `Oxlint` to reject deprecated APIs across the workspace.
 
 ### Phase 2: Feature Development (Vertical Slices)
 
@@ -23,89 +24,97 @@
 
 - [x] Database Schema (`admin_users` and `admin_sessions`; migration applied).
 - [x] Shared API Types.
-- [x] Admin API (Google login, admin account setup, session creation and validation, `AuthGuard`, current admin endpoint, and logout).
-- [x] API Testing (`Vitest` + `Supertest`; Google identity, session lifecycle, and protected endpoints).
-- [x] Admin Integration (Google sign-in, session restoration, logout, and protected routes).
+- [x] Admin API & Testing (Google login, session lifecycle, `AuthGuard`, and account provisioning).
+- [x] Admin Page (login and dashboard).
+- [x] Admin API Integration & Testing (Google sign-in, session restoration, logout, and protected routes).
 
 #### 2.2 Category Management
 
 - [x] Database Schema (schema, initial migration, ERD, and seed data).
 - [x] Shared API Types (`Category` and error responses).
-- [ ] Admin API (category list implemented and protected by `AuthGuard`; remaining CRUD pending).
-- [ ] Storefront API.
-- [ ] API Testing.
-- [ ] Admin Integration.
-- [ ] Storefront Integration.
+- [x] Admin API & Testing (CRUD, permissions, validation, and conflict handling).
+- [x] Storefront API & Testing (public category list).
+- [x] Admin Page (dashboard category management panel).
+- [x] Admin API Integration & Testing.
+- [x] Storefront Page (`Next.js` category browsing).
+- [x] Storefront API Integration & Testing.
 
 #### 2.3 Product Catalog
 
 - [x] Database Schema (schema, initial migration, ERD, and seed data).
 - [x] Shared API Types (`Product` and error responses).
-- [ ] Admin API (CRUD, authentication, and authorization).
-- [ ] Storefront API (product list complete; detail pending).
-- [ ] API Testing.
-- [ ] Admin Integration (if applicable).
-- [ ] Storefront Integration (if applicable).
+- [ ] Admin API & Testing (CRUD, authentication, and authorization).
+- [ ] Storefront API & Testing (product list complete; detail and testing pending).
+- [ ] Admin Page.
+- [ ] Admin API Integration & Testing.
+- [ ] Storefront Page.
+- [ ] Storefront API Integration & Testing.
 
 #### 2.4 Shopping Cart
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
-- [ ] Admin API (if applicable).
-- [ ] Storefront API (if applicable).
-- [ ] API Testing.
-- [ ] Admin Integration (if applicable).
-- [ ] Storefront Integration (if applicable).
+- [ ] Admin API & Testing (if applicable).
+- [ ] Storefront API & Testing (if applicable).
+- [ ] Admin Page (if applicable).
+- [ ] Admin API Integration & Testing (if applicable).
+- [ ] Storefront Page (if applicable).
+- [ ] Storefront API Integration & Testing (if applicable).
 
 #### 2.5 Delivery Fee Calculation
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
-- [ ] Admin API (if applicable).
-- [ ] Storefront API (if applicable).
-- [ ] API Testing.
-- [ ] Admin Integration (if applicable).
-- [ ] Storefront Integration (if applicable).
+- [ ] Admin API & Testing (if applicable).
+- [ ] Storefront API & Testing (if applicable).
+- [ ] Admin Page (if applicable).
+- [ ] Admin API Integration & Testing (if applicable).
+- [ ] Storefront Page (if applicable).
+- [ ] Storefront API Integration & Testing (if applicable).
 
 #### 2.6 Order Creation
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
-- [ ] Admin API (if applicable).
-- [ ] Storefront API (if applicable).
-- [ ] API Testing.
-- [ ] Admin Integration (if applicable).
-- [ ] Storefront Integration (if applicable).
+- [ ] Admin API & Testing (if applicable).
+- [ ] Storefront API & Testing (if applicable).
+- [ ] Admin Page (if applicable).
+- [ ] Admin API Integration & Testing (if applicable).
+- [ ] Storefront Page (if applicable).
+- [ ] Storefront API Integration & Testing (if applicable).
 
 #### 2.7 Payment Integration
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
-- [ ] Admin API (if applicable).
-- [ ] Storefront API (if applicable).
-- [ ] API Testing.
-- [ ] Admin Integration (if applicable).
-- [ ] Storefront Integration (if applicable).
+- [ ] Admin API & Testing (if applicable).
+- [ ] Storefront API & Testing (if applicable).
+- [ ] Admin Page (if applicable).
+- [ ] Admin API Integration & Testing (if applicable).
+- [ ] Storefront Page (if applicable).
+- [ ] Storefront API Integration & Testing (if applicable).
 
 #### 2.8 Custom Cake Inquiry (later priority)
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
-- [ ] Admin API (if applicable).
-- [ ] Storefront API (if applicable).
-- [ ] API Testing.
-- [ ] Admin Integration (if applicable).
-- [ ] Storefront Integration (if applicable).
+- [ ] Admin API & Testing (if applicable).
+- [ ] Storefront API & Testing (if applicable).
+- [ ] Admin Page (if applicable).
+- [ ] Admin API Integration & Testing (if applicable).
+- [ ] Storefront Page (if applicable).
+- [ ] Storefront API Integration & Testing (if applicable).
 
 #### 2.9 Order Management
 
 - [ ] Database Schema.
 - [ ] Shared API Types.
-- [ ] Admin API (if applicable).
-- [ ] Storefront API (if applicable).
-- [ ] API Testing.
-- [ ] Admin Integration (if applicable).
-- [ ] Storefront Integration (if applicable).
+- [ ] Admin API & Testing (if applicable).
+- [ ] Storefront API & Testing (if applicable).
+- [ ] Admin Page (if applicable).
+- [ ] Admin API Integration & Testing (if applicable).
+- [ ] Storefront Page (if applicable).
+- [ ] Storefront API Integration & Testing (if applicable).
 
 ### Phase 3: Deployment & Operations
 

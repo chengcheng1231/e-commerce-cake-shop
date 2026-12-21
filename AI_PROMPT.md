@@ -30,11 +30,12 @@
 
 1. Design the database schema.
 2. Define shared `API` request and response types, including error responses.
-3. Implement the `Admin API` first for administrator-managed data, including authentication and authorization.
-4. Implement the `Storefront API` where applicable. For customer-initiated features, follow the business workflow.
-5. Verify the APIs, including permissions, error messages, and HTTP status codes.
-6. Integrate the `API` with `admin`, where applicable.
-7. Integrate the `API` with `storefront`, where applicable.
+3. Implement and test the `Admin API` first for administrator-managed data, including authentication, authorization, error responses, and HTTP status codes.
+4. Implement and test the `Storefront API` where applicable. For customer-initiated features, follow the business workflow.
+5. Build the `Admin Page` where applicable.
+6. Integrate the `Admin API` with the admin frontend and test the integration.
+7. Build the `Storefront Page` where applicable.
+8. Integrate the `Storefront API` with the storefront frontend and test the integration.
 
 Keep endpoint entries in `API_STATUS.md` aligned with the corresponding vertical slice in `IMPLEMENTATION_STATUS.md`.
 
