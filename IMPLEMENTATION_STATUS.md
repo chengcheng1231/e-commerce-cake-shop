@@ -26,7 +26,7 @@
 - [x] Admin API (Google login, admin account setup, session creation and validation, `AuthGuard`, current admin endpoint, and logout).
 - [ ] Storefront API (not applicable).
 - [ ] API Testing.
-- [ ] Admin Integration (`React` + `Vite` + `TypeScript` project initialized; authentication integration pending).
+- [ ] Admin Integration (`React` + `Vite` + `TypeScript` project initialized; shared `dev:admin` command configured; authentication integration pending).
 - [ ] Storefront Integration (not applicable).
 
 #### 2.2 Category Management
