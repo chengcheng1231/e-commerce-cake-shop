@@ -37,7 +37,7 @@ export class AuthController {
 
     response.cookie('admin_session', sessionToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: process.env.COOKIE_SECURE !== 'false',
       sameSite: 'strict',
       path: '/api/admin',
       expires: expiresAt,
