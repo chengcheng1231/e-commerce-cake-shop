@@ -2,7 +2,7 @@
 
 | Slice | Resource | Method | Endpoint | Request Type | Response Type | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2.1 Admin Authentication | Auth | `POST` | `/api/admin/auth/google` | `GoogleLoginRequest` | `LoginResponse` | Implemented (real Google sign-in pending) |
+| 2.1 Admin Authentication | Auth | `POST` | `/api/admin/auth/google` | `GoogleLoginRequest` | `LoginResponse` | Implemented (real Google sign-in verified) |
 | 2.1 Admin Authentication | Auth | `POST` | `/api/admin/auth/logout` | — | `204 No Content` | Implemented |
 | 2.1 Admin Authentication | Auth | `GET` | `/api/admin/auth/me` | — | `MeResponse` | Implemented |
 | 2.2 Category Management | Category | `GET` | `/api/admin/categories` | — | `CategoryListResponse` | Implemented (`AuthGuard` protected) |
