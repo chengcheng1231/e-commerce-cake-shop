@@ -7,8 +7,15 @@ import { DatabaseModule } from './database/database.module.js';
 import { ProductsModule } from './products/products.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { resolve } from 'node:path';
 
-const configModule = await ConfigModule.forRoot({ isGlobal: true });
+const configModule = await ConfigModule.forRoot({
+  isGlobal: true,
+  envFilePath: [
+    resolve(import.meta.dirname, '../.env'),
+    resolve(import.meta.dirname, '../../../.env'),
+  ],
+});
 const appKey = process.env.OBSERVE_APP_KEY;
 const appSecret = process.env.OBSERVE_APP_SECRET;
 const observeEnabled = Boolean(
