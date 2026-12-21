@@ -24,10 +24,8 @@
 - [x] Database Schema (`admin_users` and `admin_sessions`; migration applied).
 - [x] Shared API Types.
 - [x] Admin API (Google login, admin account setup, session creation and validation, `AuthGuard`, current admin endpoint, and logout).
-- [ ] Storefront API (not applicable).
-- [ ] API Testing.
+- [x] API Testing (`Vitest` + `Supertest`; Google identity, session lifecycle, and protected endpoints).
 - [x] Admin Integration (Google sign-in, session restoration, logout, and protected routes).
-- [ ] Storefront Integration (not applicable).
 
 #### 2.2 Category Management
 
