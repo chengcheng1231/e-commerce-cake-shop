@@ -50,6 +50,25 @@ describe('Dashboard navigation', () => {
     expect(screen.getByTestId('path').textContent).toBe('/dashboard')
   })
 
+  it('loads Products on demand without leaving the dashboard', async () => {
+    fetchMock
+      .mockResolvedValueOnce(Response.json(admin))
+      .mockResolvedValueOnce(Response.json([]))
+      .mockResolvedValueOnce(Response.json([category]))
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter initialEntries={['/dashboard']}>
+        <App />
+        <LocationProbe />
+      </MemoryRouter>,
+    )
+    await user.click(await screen.findByRole('button', { name: 'Products' }))
+    expect(screen.getByRole('heading', { name: 'Products' })).toBeTruthy()
+    expect(screen.getByTestId('path').textContent).toBe('/dashboard')
+    await screen.findByText('No products yet.')
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+  })
+
   it('redirects the previous categories route to the dashboard', async () => {
     fetchMock.mockResolvedValueOnce(Response.json(admin))
     render(

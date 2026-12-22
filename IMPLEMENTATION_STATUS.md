@@ -44,8 +44,8 @@
 - [x] Shared API Types (`Product`, error responses, and `Zod` validation for `CreateProductRequest` and `UpdateProductRequest` with shared `Drizzle` length limits).
 - [x] Admin API & Testing (product CRUD, authentication, and transactional updates and deletion).
 - [x] Storefront API & Testing (published product list and detail with a shared development image placeholder).
-- [ ] Admin Page.
-- [ ] Admin API Integration & Testing.
+- [x] Admin Page (dashboard product list, editor, and photo previews).
+- [x] Admin API Integration & Testing (product CRUD, category selection, publishing, existing image ordering and removal, and session expiry).
 - [ ] Storefront Page (`Next.js` project initialized; product browsing and category filtering pending).
 - [ ] Storefront API Integration & Testing (product and category APIs).
 

@@ -1,5 +1,6 @@
 import type { AdminUser } from '@cake-shop/shared'
 import { useState } from 'react'
+import { ProductsPanel } from '../components/ProductsPanel'
 import { CategoriesPanel } from '../components/CategoriesPanel'
 import { en } from '../locales/en'
 import './DashboardPage.css'
@@ -19,9 +20,9 @@ export function DashboardPage({
   onLogout,
   onSessionExpired,
 }: DashboardPageProps) {
-  const [section, setSection] = useState<'dashboard' | 'categories'>(
-    'dashboard',
-  )
+  const [section, setSection] = useState<
+    'dashboard' | 'categories' | 'products'
+  >('dashboard')
 
   return (
     <div className="dashboard-layout">
@@ -41,6 +42,13 @@ export function DashboardPage({
           >
             {en.app.categories}
           </button>
+          <button
+            type="button"
+            aria-pressed={section === 'products'}
+            onClick={() => setSection('products')}
+          >
+            {en.products.title}
+          </button>
         </nav>
         <div className="dashboard-account">
           <p>{admin.name}</p>
@@ -57,8 +65,10 @@ export function DashboardPage({
             <h2>{en.app.dashboard}</h2>
             <p role="status">{en.auth.signedInAs(admin.name, admin.email)}</p>
           </section>
-        ) : (
+        ) : section === 'categories' ? (
           <CategoriesPanel onSessionExpired={onSessionExpired} />
+        ) : (
+          <ProductsPanel onSessionExpired={onSessionExpired} />
         )}
       </div>
     </div>
