@@ -30,7 +30,7 @@ export const productImages = pgTable(
     id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
     productId: integer('product_id')
       .notNull()
-      .references(() => products.id),
+      .references(() => products.id, { onDelete: 'cascade' }),
     objectKey: text('object_key').notNull(),
     sortOrder: integer('sort_order').notNull().default(0),
   },
@@ -46,7 +46,7 @@ export const productVariants = pgTable(
     id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
     productId: integer('product_id')
       .notNull()
-      .references(() => products.id),
+      .references(() => products.id, { onDelete: 'cascade' }),
     name: varchar('name', { length: PRODUCT_OPTION_NAME_MAX_LENGTH }).notNull(),
     // Prices are stored in cents (AUD).
     price: integer('price').notNull(),
@@ -63,7 +63,7 @@ export const productOptionGroups = pgTable(
     id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
     productId: integer('product_id')
       .notNull()
-      .references(() => products.id),
+      .references(() => products.id, { onDelete: 'cascade' }),
     name: varchar('name', { length: PRODUCT_OPTION_NAME_MAX_LENGTH }).notNull(),
     minSelections: integer('min_selections').notNull().default(0),
     maxSelections: integer('max_selections').notNull().default(1),
@@ -83,7 +83,7 @@ export const productOptionValues = pgTable(
     id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
     groupId: integer('group_id')
       .notNull()
-      .references(() => productOptionGroups.id),
+      .references(() => productOptionGroups.id, { onDelete: 'cascade' }),
     name: varchar('name', { length: PRODUCT_OPTION_NAME_MAX_LENGTH }).notNull(),
     // Additional price in cents (AUD).
     extraPrice: integer('extra_price').notNull().default(0),
