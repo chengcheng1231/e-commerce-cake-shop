@@ -59,15 +59,30 @@ export type ProductVariantInput = CreateProductRequest["variants"][number];
 export type ProductOptionGroupInput = CreateProductRequest["optionGroups"][number];
 export type ProductOptionValueInput = ProductOptionGroupInput["values"][number];
 
-export interface UpdateProductRequest {
-  categoryId?: number;
-  name?: string;
-  description?: string;
-  isActive?: boolean;
-  images?: (ProductImageInput & { id?: number })[];
-  variants?: (ProductVariantInput & { id?: number })[];
-  optionGroups?: (Omit<ProductOptionGroupInput, "values"> & {
-    id?: number;
-    values: (ProductOptionValueInput & { id?: number })[];
-  })[];
-}
+const id = z.int32().positive();
+const optionalId = { id: id.optional() };
+
+// Existing images can be reordered using the ID returned by the detail API.
+const updateImage = z.union([
+  image.extend({ id, objectKey: image.shape.objectKey.optional() }).strict(),
+  image.strict(),
+]);
+
+export const updateProductSchema = createProductSchema
+  .extend({
+    images: z.array(updateImage),
+    variants: z.array(variant.extend(optionalId).strict()),
+    optionGroups: z.array(
+      optionGroup.safeExtend({
+        ...optionalId,
+        values: z.array(optionValue.extend(optionalId).strict()),
+      }).strict(),
+    ),
+  })
+  .partial()
+  .strict()
+  .refine((input) => Object.keys(input).length > 0, {
+    error: "At least one product field is required",
+  });
+
+export type UpdateProductRequest = z.infer<typeof updateProductSchema>;
