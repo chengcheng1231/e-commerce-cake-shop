@@ -305,7 +305,8 @@ describe('Admin Categories (e2e)', () => {
         .expect(409);
       expect(response.body).toMatchObject({
         statusCode: 409,
-        message: 'Category is assigned to one or more products',
+        message:
+          'This category contains products. Please move them to another category or delete them before deleting this category.',
       });
       const [stored] = await database.db
         .select()

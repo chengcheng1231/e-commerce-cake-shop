@@ -20,7 +20,8 @@ export const ERROR_MESSAGES = {
     invalidSlug: `Slug must contain lowercase letters, numbers, or hyphens and be at most ${CATEGORY_SLUG_MAX_LENGTH} characters`,
     slugConflict: 'Category slug already exists',
     notFound: 'Category not found',
-    inUse: 'Category is assigned to one or more products',
+    inUse:
+      'This category contains products. Please move them to another category or delete them before deleting this category.',
   },
   product: {
     invalidId: 'Invalid product ID',
