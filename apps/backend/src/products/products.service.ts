@@ -133,6 +133,26 @@ export class ProductsService {
       throw new NotFoundException(ERROR_MESSAGES.category.notFound);
   }
 
+  // Serialize updates and deletes before touching related records.
+  private async lockProduct(tx: Transaction, id: number): Promise<void> {
+    const [current] = await tx
+      .select({ id: products.id })
+      .from(products)
+      .where(eq(products.id, id))
+      .for('update');
+    if (!current) throw new NotFoundException(ERROR_MESSAGES.product.notFound);
+  }
+
+  async remove(id: number): Promise<void> {
+    this.validateId(id);
+    // PostgreSQL deletes dependent rows atomically through the foreign keys.
+    const [deleted] = await this.databaseService.db
+      .delete(products)
+      .where(eq(products.id, id))
+      .returning({ id: products.id });
+    if (!deleted) throw new NotFoundException(ERROR_MESSAGES.product.notFound);
+  }
+
   update(
     id: number,
     input: UpdateProductRequest,
@@ -140,14 +160,7 @@ export class ProductsService {
     this.validateId(id);
     const { images, variants, optionGroups, ...fields } = input;
     return this.databaseService.db.transaction(async (tx) => {
-      // Serialize edits to the same product before inspecting its child records.
-      const [current] = await tx
-        .select({ id: products.id })
-        .from(products)
-        .where(eq(products.id, id))
-        .for('update');
-      if (!current)
-        throw new NotFoundException(ERROR_MESSAGES.product.notFound);
+      await this.lockProduct(tx, id);
       if (fields.categoryId !== undefined)
         await this.requireCategory(tx, fields.categoryId);
       if (Object.keys(fields).length)
@@ -217,9 +230,6 @@ export class ProductsService {
       .where(eq(productOptionGroups.productId, productId));
     const removed = removedIds(existing, groups, 'optionGroups');
     if (removed.length) {
-      await tx
-        .delete(productOptionValues)
-        .where(inArray(productOptionValues.groupId, removed));
       await tx
         .delete(productOptionGroups)
         .where(inArray(productOptionGroups.id, removed));

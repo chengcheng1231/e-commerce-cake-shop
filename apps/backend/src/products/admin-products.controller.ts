@@ -9,6 +9,8 @@ import {
   Post,
   Patch,
   Controller,
+  Delete,
+  HttpCode,
   Get,
   Param,
   ParseIntPipe,
@@ -53,6 +55,12 @@ export class AdminProductsController {
       );
     }
     return this.productsService.update(id, result.data);
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    return this.productsService.remove(id);
   }
 
   @Get()

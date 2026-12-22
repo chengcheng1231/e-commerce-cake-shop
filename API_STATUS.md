@@ -14,7 +14,7 @@
 | 2.3 Product Catalog | Product | `GET` | `/api/admin/products/:id` | — | `AdminProductDetailResponse` | Implemented |
 | 2.3 Product Catalog | Product | `POST` | `/api/admin/products` | `CreateProductRequest` | `AdminProductDetailResponse` | Implemented |
 | 2.3 Product Catalog | Product | `PATCH` | `/api/admin/products/:id` | `UpdateProductRequest` | `AdminProductDetailResponse` | Implemented |
-| 2.3 Product Catalog | Product | `DELETE` | `/api/admin/products/:id` | — | `204 No Content` | Pending |
+| 2.3 Product Catalog | Product | `DELETE` | `/api/admin/products/:id` | — | `204 No Content` | Implemented |
 | 2.3 Product Catalog | Product | `GET` | `/api/products` | — | `ProductListResponse` | Implemented |
 | 2.3 Product Catalog | Product | `GET` | `/api/products/:id` | — | `ProductDetailResponse` | Implemented |
 
@@ -23,3 +23,5 @@ Shared response types are exported from `@cake-shop/shared`. Error responses use
 Product creation accepts `images[].objectKey` under `products/`. Responses return public `imageUrl` values using `IMAGE_BASE_URL` or local development placeholders.
 
 `PATCH /api/admin/products/:id` returns the updated detail (`200`). Omitted fields stay unchanged. Each supplied array replaces that collection, including option values. Send `[]` to clear it. Include an item's `id` to keep or edit it and omit `id` to add it. Existing images need only `id` and `sortOrder`. New images require `objectKey` and `sortOrder`. Removing an image removes its database record only.
+
+`DELETE /api/admin/products/:id` permanently removes the product and its related records in one transaction. The category and stored image files remain intact.

@@ -515,15 +515,15 @@ describe('Product Catalog (e2e)', () => {
     });
   });
 
-  describe('PATCH /api/admin/products/:id', () => {
-    async function fixture(): Promise<AdminProductDetailResponse> {
-      const response = await post(payload()).expect(201);
-      const created: AdminProductDetailResponse = response.body;
-      productIds.push(created.id);
-      groupIds.push(...created.optionGroups.map((group) => group.id));
-      return created;
-    }
+  async function fixture(): Promise<AdminProductDetailResponse> {
+    const response = await post(payload()).expect(201);
+    const created: AdminProductDetailResponse = response.body;
+    productIds.push(created.id);
+    groupIds.push(...created.optionGroups.map((group) => group.id));
+    return created;
+  }
 
+  describe('PATCH /api/admin/products/:id', () => {
     function patch(id: number, body: object) {
       return request(app.getHttpServer())
         .patch(`${ADMIN_ENDPOINT}/${id}`)
@@ -635,6 +635,87 @@ describe('Product Catalog (e2e)', () => {
           .get(`${ADMIN_ENDPOINT}/${product.id}`)
           .set('Cookie', cookie)
           .expect(200, product);
+    });
+  });
+
+  describe('DELETE /api/admin/products/:id', () => {
+    function remove(id: number | string) {
+      return request(app.getHttpServer())
+        .delete(`${ADMIN_ENDPOINT}/${id}`)
+        .set('Cookie', cookie);
+    }
+
+    it('requires an admin session and rejects invalid IDs', async () => {
+      await request(app.getHttpServer())
+        .delete(`${ADMIN_ENDPOINT}/${activeId}`)
+        .expect(401);
+      for (const id of ['invalid', 0, -1, 2147483648])
+        await remove(id).expect(400);
+    });
+
+    it('deletes only the requested product and its related rows', async () => {
+      const item = await fixture();
+      const other = await fixture();
+      const response = await remove(item.id).expect(204);
+      expect(response.text).toBe('');
+      const groups = item.optionGroups.map((group) => group.id);
+      const db = database.db;
+      expect(
+        await db
+          .select()
+          .from(productOptionValues)
+          .where(inArray(productOptionValues.groupId, groups)),
+      ).toEqual([]);
+      expect(
+        await db
+          .select()
+          .from(productOptionGroups)
+          .where(eq(productOptionGroups.productId, item.id)),
+      ).toEqual([]);
+      expect(
+        await db
+          .select()
+          .from(productVariants)
+          .where(eq(productVariants.productId, item.id)),
+      ).toEqual([]);
+      expect(
+        await db
+          .select()
+          .from(productImages)
+          .where(eq(productImages.productId, item.id)),
+      ).toEqual([]);
+      expect(
+        await db.select().from(products).where(eq(products.id, item.id)),
+      ).toEqual([]);
+      await request(app.getHttpServer())
+        .get(`${STOREFRONT_ENDPOINT}/${item.id}`)
+        .expect(404);
+      await request(app.getHttpServer())
+        .get(`${ADMIN_ENDPOINT}/${item.id}`)
+        .set('Cookie', cookie)
+        .expect(404);
+      await request(app.getHttpServer())
+        .get(`${ADMIN_ENDPOINT}/${other.id}`)
+        .set('Cookie', cookie)
+        .expect(200, other);
+      const missing = await remove(item.id).expect(404);
+      expect(missing.body).toMatchObject({ message: 'Product not found' });
+    });
+
+    it('allows only one concurrent delete of an empty draft', async () => {
+      const response = await post({
+        ...payload(),
+        isActive: false,
+        images: [],
+        variants: [],
+        optionGroups: [],
+      }).expect(201);
+      const draft: AdminProductDetailResponse = response.body;
+      productIds.push(draft.id);
+      const results = await Promise.all([remove(draft.id), remove(draft.id)]);
+      expect(
+        results.map((result) => result.status).sort((a, b) => a - b),
+      ).toEqual([204, 404]);
     });
   });
 });
