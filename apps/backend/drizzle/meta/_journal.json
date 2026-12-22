@@ -15,6 +15,13 @@
       "when": 1797827801098,
       "tag": "0001_fine_meggan",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797865611629,
+      "tag": "0002_product_image_keys",
+      "breakpoints": true
     }
   ]
 }

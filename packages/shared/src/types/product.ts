@@ -1,5 +1,4 @@
 import type {
-  ProductImageInput,
   ProductOptionGroupInput,
   ProductOptionValueInput,
   ProductVariantInput,
@@ -18,7 +17,9 @@ export interface ProductListItem {
   maxPrice: number | null;
 }
 
-export interface ProductImage extends ProductImageInput {
+export interface ProductImage {
+  imageUrl: string;
+  sortOrder: number;
   id: number;
 }
 

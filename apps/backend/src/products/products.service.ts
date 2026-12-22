@@ -12,6 +12,7 @@ import type {
   ProductListResponse,
   ProductDetailResponse,
 } from '@cake-shop/shared';
+import { ConfigService } from '@nestjs/config';
 import { DatabaseService } from '../database/database.service.js';
 import { and, asc, eq, max, min } from 'drizzle-orm';
 import {
@@ -25,7 +26,38 @@ import {
 
 @Injectable()
 export class ProductsService {
-  constructor(private readonly databaseService: DatabaseService) {}
+  private readonly imageBaseUrl: string;
+
+  constructor(
+    private readonly databaseService: DatabaseService,
+    config: ConfigService,
+  ) {
+    const base = config.get<string>('IMAGE_BASE_URL')?.trim();
+    if (!base && config.get('NODE_ENV') === 'production') {
+      throw new Error('IMAGE_BASE_URL is required in production');
+    }
+    if (base) {
+      const url = new URL(base);
+      if (
+        !['https:', 'http:'].includes(url.protocol) ||
+        url.search ||
+        url.hash ||
+        url.username ||
+        url.password
+      ) {
+        throw new Error(
+          'IMAGE_BASE_URL must be a public HTTP(S) URL without credentials, query or fragment',
+        );
+      }
+    }
+    this.imageBaseUrl = base?.replace(/\/+$/, '') ?? '';
+  }
+
+  private imageUrl(key: string): string {
+    if (this.imageBaseUrl) return `${this.imageBaseUrl}/${key}`;
+    // Development preview until a public image origin is configured.
+    return 'https://placehold.co/800x800?text=Cake';
+  }
 
   create(input: CreateProductRequest): Promise<AdminProductDetailResponse> {
     const { images, variants, optionGroups, ...product } = input;
@@ -139,7 +171,7 @@ export class ProductsService {
     const images = await tx
       .select({
         id: productImages.id,
-        imageUrl: productImages.imageUrl,
+        objectKey: productImages.objectKey,
         sortOrder: productImages.sortOrder,
       })
       .from(productImages)
@@ -193,7 +225,10 @@ export class ProductsService {
 
     return {
       ...product,
-      images,
+      images: images.map(({ objectKey, ...image }) => ({
+        ...image,
+        imageUrl: this.imageUrl(objectKey),
+      })),
       variants,
       optionGroups: [...optionGroups.values()],
     };
@@ -207,7 +242,7 @@ export class ProductsService {
     const mainImage = db
       .select({
         productId: productImages.productId,
-        imageUrl: productImages.imageUrl,
+        objectKey: productImages.objectKey,
       })
       .from(productImages)
       .where(eq(productImages.productId, products.id))
@@ -225,7 +260,7 @@ export class ProductsService {
       .groupBy(productVariants.productId)
       .as('prices');
 
-    return db
+    const rows = await db
       .select({
         id: products.id,
         name: products.name,
@@ -236,7 +271,7 @@ export class ProductsService {
           name: categories.name,
           slug: categories.slug,
         },
-        imageUrl: mainImage.imageUrl,
+        objectKey: mainImage.objectKey,
         minPrice: prices.minPrice,
         maxPrice: prices.maxPrice,
       })
@@ -246,5 +281,9 @@ export class ProductsService {
       .leftJoin(prices, eq(prices.productId, products.id))
       .where(activeOnly ? eq(products.isActive, true) : undefined)
       .orderBy(asc(products.id));
+    return rows.map(({ objectKey, ...product }) => ({
+      ...product,
+      imageUrl: objectKey ? this.imageUrl(objectKey) : null,
+    }));
   }
 }

@@ -41,6 +41,7 @@ describe('Product Catalog (e2e)', () => {
   const groupIds: number[] = [];
 
   beforeAll(async () => {
+    vi.stubEnv('IMAGE_BASE_URL', 'https://example.com/assets/');
     const module = await Test.createTestingModule({
       imports: [AppModule],
     }).compile();
@@ -88,12 +89,12 @@ describe('Product Catalog (e2e)', () => {
     await database.db.insert(productImages).values([
       {
         productId: activeId,
-        imageUrl: 'https://example.com/second.png',
+        objectKey: 'products/second.png',
         sortOrder: 2,
       },
       {
         productId: activeId,
-        imageUrl: 'https://example.com/first.png',
+        objectKey: 'products/first.png',
         sortOrder: 1,
       },
     ]);
@@ -154,6 +155,7 @@ describe('Product Catalog (e2e)', () => {
       if (adminId !== undefined)
         await database.db.delete(adminUsers).where(eq(adminUsers.id, adminId));
     } finally {
+      vi.unstubAllEnvs();
       await app?.close();
     }
   });
@@ -175,7 +177,7 @@ describe('Product Catalog (e2e)', () => {
       name: 'Active Test Product',
       description: 'Active product',
       category,
-      imageUrl: 'https://example.com/first.png',
+      imageUrl: 'https://example.com/assets/products/first.png',
       minPrice: 7000,
       maxPrice: 12000,
       isActive: true,
@@ -202,7 +204,7 @@ describe('Product Catalog (e2e)', () => {
     expect(active).toMatchObject({
       id: activeId,
       category,
-      imageUrl: 'https://example.com/first.png',
+      imageUrl: 'https://example.com/assets/products/first.png',
       minPrice: 7000,
       maxPrice: 12000,
     });
@@ -225,12 +227,12 @@ describe('Product Catalog (e2e)', () => {
       images: [
         {
           id: expect.any(Number),
-          imageUrl: 'https://example.com/first.png',
+          imageUrl: 'https://example.com/assets/products/first.png',
           sortOrder: 1,
         },
         {
           id: expect.any(Number),
-          imageUrl: 'https://example.com/second.png',
+          imageUrl: 'https://example.com/assets/products/second.png',
           sortOrder: 2,
         },
       ],
@@ -349,8 +351,8 @@ describe('Product Catalog (e2e)', () => {
         description: 'Cake',
         isActive: true,
         images: [
-          { imageUrl: 'https://example.com/b.png', sortOrder: 1 },
-          { imageUrl: 'https://example.com/a.png', sortOrder: 0 },
+          { objectKey: 'products/b.png', sortOrder: 1 },
+          { objectKey: 'products/a.png', sortOrder: 0 },
         ],
         variants: [
           { name: 'Small', price: 7000 },
@@ -393,6 +395,15 @@ describe('Product Catalog (e2e)', () => {
       const created: AdminProductDetailResponse = response.body;
       productIds.push(created.id);
       groupIds.push(...created.optionGroups.map((group) => group.id));
+      const stored = await database.db
+        .select({ objectKey: productImages.objectKey })
+        .from(productImages)
+        .where(eq(productImages.productId, created.id))
+        .orderBy(productImages.sortOrder);
+      expect(stored).toEqual([
+        { objectKey: 'products/a.png' },
+        { objectKey: 'products/b.png' },
+      ]);
       const id = expect.any(Number);
       expect(created).toEqual({
         id,
@@ -400,7 +411,11 @@ describe('Product Catalog (e2e)', () => {
         name: input.name,
         description: input.description,
         isActive: true,
-        images: input.images.reverse().map((image) => ({ ...image, id })),
+        images: input.images.reverse().map(({ objectKey, sortOrder }) => ({
+          imageUrl: `https://example.com/assets/${objectKey}`,
+          sortOrder,
+          id,
+        })),
         variants: input.variants.map((variant) => ({ ...variant, id })),
         optionGroups: input.optionGroups.map((group) => ({
           ...group,
@@ -435,16 +450,34 @@ describe('Product Catalog (e2e)', () => {
         .expect(404);
     });
 
+    it('rejects external URLs and paths outside the product prefix', async () => {
+      for (const objectKey of [
+        'https://example.com/x.png',
+        'products/../x.png',
+        'products/%2e%2e/x.png',
+        '/products/x.png',
+        'private/x.png',
+      ]) {
+        const result = await post({
+          ...payload(),
+          images: [{ objectKey, sortOrder: 0 }],
+        }).expect(400);
+        expect(result.body).toMatchObject({
+          message: [expect.stringContaining('images.0.objectKey')],
+        });
+      }
+    });
+
     it('reports invalid field paths without saving the product', async () => {
       const input = payload();
-      input.images[0].imageUrl = 'invalid';
+      input.images[0].objectKey = 'https://example.com/invalid';
       input.variants[0].price = -1;
       input.optionGroups[0].minSelections = 2;
       input.optionGroups[1].values[0].extraPrice = 0.5;
       const response = await post(input).expect(400);
       expect(response.body).toMatchObject({
         message: expect.arrayContaining([
-          expect.stringContaining('images.0.imageUrl'),
+          expect.stringContaining('images.0.objectKey'),
           expect.stringContaining('variants.0.price'),
           expect.stringContaining('optionGroups.0.maxSelections'),
           expect.stringContaining('optionGroups.1.values.0.extraPrice'),

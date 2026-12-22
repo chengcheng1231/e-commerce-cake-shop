@@ -19,8 +19,8 @@ const sampleProducts = [
     name: 'Chocolate Cake',
     description: 'Sample chocolate sponge with chocolate cream.',
     images: [
-      'https://placehold.co/800x800?text=Chocolate+Cake',
-      'https://placehold.co/800x800?text=Cake+Slice',
+      'products/chocolate-cake.webp',
+      'products/cake-slice.webp',
     ],
     variants: [
       { name: '6 inch', price: 7000 },
@@ -48,7 +48,7 @@ const sampleProducts = [
     categorySlug: 'cupcakes',
     name: 'Cupcakes',
     description: 'Sample cupcakes with a choice of flavour and frosting.',
-    images: ['https://placehold.co/800x800?text=Cupcakes'],
+    images: ['products/cupcakes.webp'],
     variants: [
       { name: '6 Pack', price: 3000 },
       { name: '12 Pack', price: 5500 },
@@ -78,7 +78,7 @@ const sampleProducts = [
     categorySlug: 'tasting-boxes',
     name: 'Tasting Box',
     description: 'Sample assorted cake tasting box.',
-    images: ['https://placehold.co/800x800?text=Tasting+Box'],
+    images: ['products/tasting-box.webp'],
     variants: [{ name: 'Default', price: 4500 }],
     groups: [
       {
@@ -150,9 +150,9 @@ async function seed(): Promise<void> {
         await tx
           .insert(productImages)
           .values(
-            sample.images.map((imageUrl, sortOrder) => ({
+            sample.images.map((objectKey, sortOrder) => ({
               productId: product.id,
-              imageUrl,
+              objectKey,
               sortOrder,
             })),
           );

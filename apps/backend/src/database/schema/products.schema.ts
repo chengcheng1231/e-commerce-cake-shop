@@ -31,7 +31,7 @@ export const productImages = pgTable(
     productId: integer('product_id')
       .notNull()
       .references(() => products.id),
-    imageUrl: text('image_url').notNull(),
+    objectKey: text('object_key').notNull(),
     sortOrder: integer('sort_order').notNull().default(0),
   },
   (table) => [

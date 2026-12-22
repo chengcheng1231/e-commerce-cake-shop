@@ -19,3 +19,5 @@
 | 2.3 Product Catalog | Product | `GET` | `/api/products/:id` | — | `ProductDetailResponse` | Implemented |
 
 Shared response types are exported from `@cake-shop/shared`. Error responses use `ApiErrorResponse`; runtime validation and error handling are part of API implementation.
+
+Product creation accepts `images[].objectKey` under `products/`. Responses return public `imageUrl` values using `IMAGE_BASE_URL` or local development placeholders.

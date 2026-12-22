@@ -11,7 +11,12 @@ const optionName = name(PRODUCT_OPTION_NAME_MAX_LENGTH);
 const nonNegativeInteger = z.int32().nonnegative();
 
 const image = z.object({
-  imageUrl: text.trim().pipe(z.url({ protocol: /^https?$/ })),
+  objectKey: z
+    .string()
+    .max(1024)
+    .regex(/^products\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/, {
+      error: "Expected a relative product image key such as products/cake.webp",
+    }),
   sortOrder: nonNegativeInteger,
 });
 
