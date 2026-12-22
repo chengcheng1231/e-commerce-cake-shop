@@ -1,9 +1,13 @@
-import { createProductSchema } from '@cake-shop/shared/schemas/product';
+import {
+  createProductSchema,
+  updateProductSchema,
+} from '@cake-shop/shared/schemas/product';
 import { ERROR_MESSAGES } from '../common/messages/errors.js';
 import {
   BadRequestException,
   Body,
   Post,
+  Patch,
   Controller,
   Get,
   Param,
@@ -33,6 +37,22 @@ export class AdminProductsController {
       );
     }
     return this.productsService.create(result.data);
+  }
+
+  @Patch(':id')
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: unknown,
+  ): Promise<AdminProductDetailResponse> {
+    const result = updateProductSchema.safeParse(body);
+    if (!result.success) {
+      throw new BadRequestException(
+        result.error.issues.map(({ path, message }) =>
+          ERROR_MESSAGES.product.invalidField(path.join('.'), message),
+        ),
+      );
+    }
+    return this.productsService.update(id, result.data);
   }
 
   @Get()

@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import type {
   CreateProductRequest,
+  UpdateProductRequest,
   AdminProductListResponse,
   AdminProductDetailResponse,
   ProductOptionGroup,
@@ -14,7 +15,7 @@ import type {
 } from '@cake-shop/shared';
 import { ConfigService } from '@nestjs/config';
 import { DatabaseService } from '../database/database.service.js';
-import { and, asc, eq, max, min } from 'drizzle-orm';
+import { and, asc, eq, inArray, max, min } from 'drizzle-orm';
 import {
   products,
   categories,
@@ -23,6 +24,27 @@ import {
   productOptionGroups,
   productOptionValues,
 } from '../database/schema/index.js';
+
+type Transaction = Parameters<
+  Parameters<DatabaseService['db']['transaction']>[0]
+>[0];
+
+// Each existing ID must belong to this parent and appear at most once.
+function removedIds(
+  existing: { id: number }[],
+  incoming: { id?: number }[],
+  field: string,
+) {
+  const remaining = new Set(existing.map((row) => row.id));
+  for (const { id } of incoming) {
+    if (id !== undefined && !remaining.delete(id)) {
+      throw new BadRequestException(
+        ERROR_MESSAGES.product.invalidRelatedId(field),
+      );
+    }
+  }
+  return [...remaining];
+}
 
 @Injectable()
 export class ProductsService {
@@ -62,14 +84,7 @@ export class ProductsService {
   create(input: CreateProductRequest): Promise<AdminProductDetailResponse> {
     const { images, variants, optionGroups, ...product } = input;
     return this.databaseService.db.transaction(async (tx) => {
-      // Keep the category available until the product is committed.
-      const [category] = await tx
-        .select({ id: categories.id })
-        .from(categories)
-        .where(eq(categories.id, product.categoryId))
-        .for('key share');
-      if (!category)
-        throw new NotFoundException(ERROR_MESSAGES.category.notFound);
+      await this.requireCategory(tx, product.categoryId);
 
       const [{ id: productId }] = await tx
         .insert(products)
@@ -101,6 +116,151 @@ export class ProductsService {
     });
   }
 
+  private validateId(id: number) {
+    if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
+      throw new BadRequestException(ERROR_MESSAGES.product.invalidId);
+    }
+  }
+
+  private async requireCategory(tx: Transaction, categoryId: number) {
+    // Keep the category available until the product is committed.
+    const [category] = await tx
+      .select({ id: categories.id })
+      .from(categories)
+      .where(eq(categories.id, categoryId))
+      .for('key share');
+    if (!category)
+      throw new NotFoundException(ERROR_MESSAGES.category.notFound);
+  }
+
+  update(
+    id: number,
+    input: UpdateProductRequest,
+  ): Promise<AdminProductDetailResponse> {
+    this.validateId(id);
+    const { images, variants, optionGroups, ...fields } = input;
+    return this.databaseService.db.transaction(async (tx) => {
+      // Serialize edits to the same product before inspecting its child records.
+      const [current] = await tx
+        .select({ id: products.id })
+        .from(products)
+        .where(eq(products.id, id))
+        .for('update');
+      if (!current)
+        throw new NotFoundException(ERROR_MESSAGES.product.notFound);
+      if (fields.categoryId !== undefined)
+        await this.requireCategory(tx, fields.categoryId);
+      if (Object.keys(fields).length)
+        await tx.update(products).set(fields).where(eq(products.id, id));
+
+      // Omitted collections stay untouched. An explicit empty array clears one.
+      if (images) {
+        const existing = await tx
+          .select({ id: productImages.id })
+          .from(productImages)
+          .where(eq(productImages.productId, id));
+        const removed = removedIds(
+          existing,
+          images.filter((image) => 'id' in image),
+          'images',
+        );
+        if (removed.length)
+          await tx
+            .delete(productImages)
+            .where(inArray(productImages.id, removed));
+        for (const image of images) {
+          if ('id' in image) {
+            await tx
+              .update(productImages)
+              .set({ sortOrder: image.sortOrder, objectKey: image.objectKey })
+              .where(eq(productImages.id, image.id));
+          } else {
+            await tx.insert(productImages).values({ ...image, productId: id });
+          }
+        }
+      }
+      if (variants) {
+        const existing = await tx
+          .select({ id: productVariants.id })
+          .from(productVariants)
+          .where(eq(productVariants.productId, id));
+        const removed = removedIds(existing, variants, 'variants');
+        if (removed.length)
+          await tx
+            .delete(productVariants)
+            .where(inArray(productVariants.id, removed));
+        for (const { id: variantId, ...variant } of variants) {
+          if (variantId)
+            await tx
+              .update(productVariants)
+              .set(variant)
+              .where(eq(productVariants.id, variantId));
+          else
+            await tx
+              .insert(productVariants)
+              .values({ ...variant, productId: id });
+        }
+      }
+      if (optionGroups) await this.replaceOptionGroups(tx, id, optionGroups);
+      return this.readProductDetail(tx, id, false);
+    });
+  }
+
+  private async replaceOptionGroups(
+    tx: Transaction,
+    productId: number,
+    groups: NonNullable<UpdateProductRequest['optionGroups']>,
+  ) {
+    const existing = await tx
+      .select({ id: productOptionGroups.id })
+      .from(productOptionGroups)
+      .where(eq(productOptionGroups.productId, productId));
+    const removed = removedIds(existing, groups, 'optionGroups');
+    if (removed.length) {
+      await tx
+        .delete(productOptionValues)
+        .where(inArray(productOptionValues.groupId, removed));
+      await tx
+        .delete(productOptionGroups)
+        .where(inArray(productOptionGroups.id, removed));
+    }
+    for (const { id, values, ...group } of groups) {
+      let groupId: number;
+      if (id) {
+        groupId = id;
+        await tx
+          .update(productOptionGroups)
+          .set(group)
+          .where(eq(productOptionGroups.id, id));
+      } else {
+        const [created] = await tx
+          .insert(productOptionGroups)
+          .values({ ...group, productId })
+          .returning({ id: productOptionGroups.id });
+        groupId = created.id;
+      }
+      const previous = id
+        ? await tx
+            .select({ id: productOptionValues.id })
+            .from(productOptionValues)
+            .where(eq(productOptionValues.groupId, groupId))
+        : [];
+      const deleted = removedIds(previous, values, 'optionGroups.values');
+      if (deleted.length)
+        await tx
+          .delete(productOptionValues)
+          .where(inArray(productOptionValues.id, deleted));
+      for (const { id: valueId, ...value } of values) {
+        if (valueId)
+          await tx
+            .update(productOptionValues)
+            .set(value)
+            .where(eq(productOptionValues.id, valueId));
+        else await tx.insert(productOptionValues).values({ ...value, groupId });
+      }
+    }
+  }
+
   async findAll(): Promise<ProductListResponse> {
     const rows = await this.listProducts(true);
     return rows.map(({ isActive: _isActive, ...product }) => product);
@@ -126,9 +286,7 @@ export class ProductsService {
     id: number,
     activeOnly: boolean,
   ): Promise<AdminProductDetailResponse> {
-    if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
-      throw new BadRequestException(ERROR_MESSAGES.product.invalidId);
-    }
+    this.validateId(id);
 
     // Read the product and its related records from a consistent database snapshot.
     return this.databaseService.db.transaction(

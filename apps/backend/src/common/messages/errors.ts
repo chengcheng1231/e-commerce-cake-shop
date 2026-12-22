@@ -24,6 +24,7 @@ export const ERROR_MESSAGES = {
   },
   product: {
     invalidId: 'Invalid product ID',
+    invalidRelatedId: (field: string) => `Invalid or duplicate ID in ${field}`,
     invalidField: (field: string, reason: string) =>
       `${field || 'product'}: ${reason}`,
     notFound: 'Product not found',
