@@ -41,8 +41,8 @@
 #### 2.3 Product Catalog
 
 - [x] Database Schema (migrations, ERD, and seed data; product images use `object_key`).
-- [x] Shared API Types (`Product`, error responses, and `Zod` validation for `CreateProductRequest` with shared `Drizzle` length limits).
-- [ ] Admin API & Testing (list, detail, creation, and authentication complete; update and delete pending).
+- [x] Shared API Types (`Product`, error responses, and `Zod` validation for `CreateProductRequest` and `UpdateProductRequest` with shared `Drizzle` length limits).
+- [ ] Admin API & Testing (list, detail, creation, updates, and authentication complete; delete pending).
 - [x] Storefront API & Testing (published product list and detail with a shared development image placeholder).
 - [ ] Admin Page.
 - [ ] Admin API Integration & Testing.

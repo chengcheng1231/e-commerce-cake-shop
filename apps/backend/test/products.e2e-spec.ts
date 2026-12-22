@@ -343,45 +343,45 @@ describe('Product Catalog (e2e)', () => {
     });
   });
 
+  function payload(): CreateProductRequest {
+    return {
+      categoryId: category.id,
+      name: 'New cake ' + randomUUID(),
+      description: 'Cake',
+      isActive: true,
+      images: [
+        { objectKey: 'products/b.png', sortOrder: 1 },
+        { objectKey: 'products/a.png', sortOrder: 0 },
+      ],
+      variants: [
+        { name: 'Small', price: 7000 },
+        { name: 'Large', price: 12000 },
+      ],
+      optionGroups: [
+        {
+          name: 'Extras',
+          minSelections: 0,
+          maxSelections: 1,
+          values: [{ name: 'Plaque', extraPrice: 500 }],
+        },
+        {
+          name: 'Dietary',
+          minSelections: 0,
+          maxSelections: 1,
+          values: [{ name: 'Nut-free', extraPrice: 0 }],
+        },
+      ],
+    };
+  }
+
+  function post(body: object) {
+    return request(app.getHttpServer())
+      .post(ADMIN_ENDPOINT)
+      .set('Cookie', cookie)
+      .send(body);
+  }
+
   describe('POST /api/admin/products', () => {
-    function payload(): CreateProductRequest {
-      return {
-        categoryId: category.id,
-        name: 'New cake ' + randomUUID(),
-        description: 'Cake',
-        isActive: true,
-        images: [
-          { objectKey: 'products/b.png', sortOrder: 1 },
-          { objectKey: 'products/a.png', sortOrder: 0 },
-        ],
-        variants: [
-          { name: 'Small', price: 7000 },
-          { name: 'Large', price: 12000 },
-        ],
-        optionGroups: [
-          {
-            name: 'Extras',
-            minSelections: 0,
-            maxSelections: 1,
-            values: [{ name: 'Plaque', extraPrice: 500 }],
-          },
-          {
-            name: 'Dietary',
-            minSelections: 0,
-            maxSelections: 1,
-            values: [{ name: 'Nut-free', extraPrice: 0 }],
-          },
-        ],
-      };
-    }
-
-    function post(body: object) {
-      return request(app.getHttpServer())
-        .post(ADMIN_ENDPOINT)
-        .set('Cookie', cookie)
-        .send(body);
-    }
-
     it('requires an admin session', async () => {
       await request(app.getHttpServer())
         .post(ADMIN_ENDPOINT)
@@ -512,6 +512,129 @@ describe('Product Catalog (e2e)', () => {
           .from(products)
           .where(eq(products.name, input.name)),
       ).toEqual([]);
+    });
+  });
+
+  describe('PATCH /api/admin/products/:id', () => {
+    async function fixture(): Promise<AdminProductDetailResponse> {
+      const response = await post(payload()).expect(201);
+      const created: AdminProductDetailResponse = response.body;
+      productIds.push(created.id);
+      groupIds.push(...created.optionGroups.map((group) => group.id));
+      return created;
+    }
+
+    function patch(id: number, body: object) {
+      return request(app.getHttpServer())
+        .patch(`${ADMIN_ENDPOINT}/${id}`)
+        .set('Cookie', cookie)
+        .send(body);
+    }
+
+    it('requires authentication and rejects invalid IDs, missing products and categories', async () => {
+      await request(app.getHttpServer())
+        .patch(`${ADMIN_ENDPOINT}/${activeId}`)
+        .send({ name: 'Denied' })
+        .expect(401);
+      await patch(0, { name: 'X' }).expect(400);
+      await patch(2147483647, { name: 'X' }).expect(404);
+      await patch(activeId, { categoryId: 2147483647 }).expect(404);
+    });
+
+    it('rejects empty, unknown, incomplete and malformed fields', async () => {
+      for (const input of [
+        {},
+        { unknown: true },
+        { name: ' ' },
+        { images: [{ sortOrder: 0 }] },
+        { variants: [{ name: 'A', price: -1 }] },
+        { optionGroups: [{ ...payload().optionGroups[0], minSelections: 2 }] },
+      ]) {
+        await patch(activeId, input).expect(400);
+      }
+    });
+
+    it('keeps omitted collections and hides unpublished products', async () => {
+      const original = await fixture();
+      await patch(original.id, { name: ' Updated ', isActive: false }).expect(
+        200,
+        { ...original, name: 'Updated', isActive: false },
+      );
+      await request(app.getHttpServer())
+        .get(`${STOREFRONT_ENDPOINT}/${original.id}`)
+        .expect(404);
+    });
+
+    it('reorders retained images and replaces supplied collections while preserving IDs', async () => {
+      const item = await fixture();
+      const group = item.optionGroups[0];
+      const changes = {
+        images: [
+          { id: item.images[0].id, sortOrder: 2 },
+          { objectKey: 'products/new.png', sortOrder: 0 },
+        ],
+        variants: [
+          { ...item.variants[0], price: 8000 },
+          { name: 'Medium', price: 9000 },
+        ],
+        optionGroups: [
+          {
+            ...group,
+            values: [
+              { ...group.values[0], extraPrice: 600 },
+              { name: 'Card', extraPrice: 200 },
+            ],
+          },
+          { name: 'New group', minSelections: 0, maxSelections: 1, values: [] },
+        ],
+      };
+      const response = await patch(item.id, changes).expect(200);
+      const updated: AdminProductDetailResponse = response.body;
+      groupIds.push(...updated.optionGroups.map((g) => g.id));
+      expect(updated.images).toEqual([
+        {
+          id: expect.any(Number),
+          imageUrl: 'https://example.com/assets/products/new.png',
+          sortOrder: 0,
+        },
+        { ...item.images[0], sortOrder: 2 },
+      ]);
+      expect(updated.variants).toEqual([
+        changes.variants[0],
+        { ...changes.variants[1], id: expect.any(Number) },
+      ]);
+      expect(updated.optionGroups).toMatchObject(changes.optionGroups);
+      await request(app.getHttpServer())
+        .get(`${ADMIN_ENDPOINT}/${item.id}`)
+        .set('Cookie', cookie)
+        .expect(200, updated);
+      const empty = { images: [], variants: [], optionGroups: [] };
+      await patch(item.id, empty).expect(200, { ...item, ...empty });
+    });
+
+    it('rejects duplicate and foreign IDs and rolls back earlier changes', async () => {
+      const a = await fixture();
+      const b = await fixture();
+      for (const change of [
+        { variants: [a.variants[0], a.variants[0]] },
+        { variants: b.variants },
+        { images: [{ id: b.images[0].id, sortOrder: 0 }] },
+        { optionGroups: b.optionGroups },
+        {
+          images: [],
+          variants: [],
+          optionGroups: [
+            { ...a.optionGroups[0], values: a.optionGroups[1].values },
+          ],
+        },
+      ]) {
+        await patch(a.id, { name: 'Must roll back', ...change }).expect(400);
+      }
+      for (const product of [a, b])
+        await request(app.getHttpServer())
+          .get(`${ADMIN_ENDPOINT}/${product.id}`)
+          .set('Cookie', cookie)
+          .expect(200, product);
     });
   });
 });
