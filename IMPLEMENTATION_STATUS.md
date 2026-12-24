@@ -8,6 +8,7 @@
 - [x] Verify `Node.js` installation (v24.20.0).
 - [x] Verify `pnpm` installation (v8.5.1).
 - [x] Create a `pnpm` workspace (`apps/`, `packages/`, and root configuration).
+- [x] Start `admin`, `storefront`, and `backend` together with `pnpm dev`.
 - [x] Initialize `NestJS` project.
 - [x] Install `@nestjs/config` for centralized configuration, validation, and easier testing through dependency injection.
 - [x] Start `PostgreSQL` with Docker Compose and verify database connectivity.
@@ -17,7 +18,8 @@
 - [x] Configure `Drizzle Kit` and migration commands for database schema versioning (v1, v2, etc.).
 - [x] Configure optional `NestJS Observe` for request tracing, application logs, performance metrics, and error monitoring.
 - [x] Configure type-aware `Oxlint` to reject deprecated APIs across the workspace.
-- [x] Centralize backend API error messages in `common/messages/errors.ts`.
+- [x] Centralize backend API errors in `common/messages/errors.ts` and storefront diagnostics in `messages/errors.ts`.
+- [x] Share numeric and URL ID validation across product and category APIs and storefront product routes.
 
 ### Phase 2: Feature Development (Vertical Slices)
 
@@ -46,8 +48,8 @@
 - [x] Storefront API & Testing (published product list and detail with a shared development image placeholder).
 - [x] Admin Page (dashboard product list, editor, and photo previews).
 - [x] Admin API Integration & Testing (product CRUD, category selection, publishing, existing image ordering and removal, and session expiry).
-- [ ] Storefront Page (`Next.js` project initialized; product browsing and category filtering pending).
-- [ ] Storefront API Integration & Testing (product and category APIs).
+- [x] Storefront Page (server-rendered product list and detail, route loading states, SEO metadata, category filter, variant and option pricing).
+- [x] Storefront API Integration & Testing (public products and categories, publication status, price updates, initial HTML and missing product handling).
 
 #### 2.4 Shopping Cart
 
@@ -119,7 +121,7 @@
 
 - [ ] Provision a VPS (Ubuntu 24.04 LTS); provider selection pending.
 - [ ] Containerize the application (Dockerfile + Docker Compose).
-- [ ] Configure the reverse proxy (Nginx).
+- [ ] Configure `Nginx` for the `Next.js` server, static admin files, and `NestJS` API.
 - [ ] Set up automated deployment (GitHub Actions).
 - [ ] Configure the domain and DNS (Cloudflare).
 - [ ] Configure HTTPS certificates (Let's Encrypt + Certbot).
@@ -133,7 +135,6 @@
 
 ### Planned Resource Optimizations — Later
 
-- [ ] Serve Next.js static exports through Nginx.
 - [ ] Run production builds in CI/CD.
 - [ ] Limit PostgreSQL memory usage and database connections.
 - [ ] Limit concurrent image compression tasks.

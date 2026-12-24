@@ -36,7 +36,11 @@ packages/
 └── shared/       # Shared API request and response types
 ```
 
-Both frontend applications use the same backend API and can be hosted on the same VPS through Nginx. The admin uses a Vite SPA because it does not require SEO or server-side rendering.
+## Storefront Rendering and Hosting
+
+Run the storefront as a `Next.js` server alongside `NestJS` and `PostgreSQL` on the VPS. In production, `Nginx` will proxy storefront requests to `Next.js`, serve the static `Vite` admin build, and forward `/api` requests to `NestJS`.
+
+The product list and detail pages use `Server Components` to fetch public data directly from `NestJS` via the server-side `API_PROXY_TARGET`. Each request uses `cache: 'no-store'` so newly rendered pages reflect product changes without a rebuild. Initial HTML includes product content and metadata for search engines. `Client Components` handle filtering, image selection, options, and price calculations.
 
 Public endpoints use the `/api` prefix. Admin endpoints use `/api/admin` and require admin authentication and authorization.
 
@@ -44,7 +48,6 @@ Admin authentication uses Google sign-in with pre-authorized accounts, server-si
 
 ## Planned Optimizations — Implement Later
 
-- Serve Next.js static exports through Nginx.
 - Run production builds in CI/CD.
 - Limit PostgreSQL memory usage and database connections.
 - Store and serve images through Cloudflare R2.
