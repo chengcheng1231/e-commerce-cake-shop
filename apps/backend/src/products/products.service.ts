@@ -116,12 +116,6 @@ export class ProductsService {
     });
   }
 
-  private validateId(id: number) {
-    if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
-      throw new BadRequestException(ERROR_MESSAGES.product.invalidId);
-    }
-  }
-
   private async requireCategory(tx: Transaction, categoryId: number) {
     // Keep the category available until the product is committed.
     const [category] = await tx
@@ -144,7 +138,6 @@ export class ProductsService {
   }
 
   async remove(id: number): Promise<void> {
-    this.validateId(id);
     // PostgreSQL deletes dependent rows atomically through the foreign keys.
     const [deleted] = await this.databaseService.db
       .delete(products)
@@ -157,7 +150,6 @@ export class ProductsService {
     id: number,
     input: UpdateProductRequest,
   ): Promise<AdminProductDetailResponse> {
-    this.validateId(id);
     const { images, variants, optionGroups, ...fields } = input;
     return this.databaseService.db.transaction(async (tx) => {
       await this.lockProduct(tx, id);
@@ -296,8 +288,6 @@ export class ProductsService {
     id: number,
     activeOnly: boolean,
   ): Promise<AdminProductDetailResponse> {
-    this.validateId(id);
-
     // Read the product and its related records from a consistent database snapshot.
     return this.databaseService.db.transaction(
       (tx) => this.readProductDetail(tx, id, activeOnly),

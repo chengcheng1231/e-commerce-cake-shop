@@ -8,6 +8,7 @@
     "lint": "oxlint --type-aware src/"
   },
   "exports": {
+    "./schemas/common": "./src/schemas/common.ts",
     "./constants/auth": "./src/constants/auth.ts",
     "./constants/category": "./src/constants/category.ts",
     "./schemas/auth": "./src/schemas/auth.ts",

@@ -1,3 +1,4 @@
+import { productIdPipe } from '../common/pipes/id-param.pipe.js';
 import {
   createProductSchema,
   updateProductSchema,
@@ -13,7 +14,6 @@ import {
   HttpCode,
   Get,
   Param,
-  ParseIntPipe,
   UseGuards,
 } from '@nestjs/common';
 import type {
@@ -43,7 +43,7 @@ export class AdminProductsController {
 
   @Patch(':id')
   update(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id', productIdPipe) id: number,
     @Body() body: unknown,
   ): Promise<AdminProductDetailResponse> {
     const result = updateProductSchema.safeParse(body);
@@ -59,7 +59,7 @@ export class AdminProductsController {
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
+  remove(@Param('id', productIdPipe) id: number): Promise<void> {
     return this.productsService.remove(id);
   }
 
@@ -70,7 +70,7 @@ export class AdminProductsController {
 
   @Get(':id')
   findOne(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id', productIdPipe) id: number,
   ): Promise<AdminProductDetailResponse> {
     return this.productsService.findOneAdmin(id);
   }

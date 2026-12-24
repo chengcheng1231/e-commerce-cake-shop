@@ -4,8 +4,6 @@ import {
   CATEGORY_SLUG_MAX_LENGTH,
 } from "@cake-shop/shared/constants/category";
 
-export const categoryIdSchema = z.int32().positive();
-
 export const createCategorySchema = z.object({
   name: z
     .string()

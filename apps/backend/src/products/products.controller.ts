@@ -1,4 +1,5 @@
-import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
+import { productIdPipe } from '../common/pipes/id-param.pipe.js';
+import { Controller, Get, Param } from '@nestjs/common';
 import type {
   ProductDetailResponse,
   ProductListResponse,
@@ -16,7 +17,7 @@ export class ProductsController {
 
   @Get(':id')
   findOne(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id', productIdPipe) id: number,
   ): Promise<ProductDetailResponse> {
     return this.productsService.findOne(id);
   }

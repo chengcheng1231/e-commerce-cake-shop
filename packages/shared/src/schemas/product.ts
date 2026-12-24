@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { idSchema } from "@cake-shop/shared/schemas/common";
 import {
   PRODUCT_NAME_MAX_LENGTH,
   PRODUCT_OPTION_NAME_MAX_LENGTH,
@@ -44,7 +45,7 @@ const optionGroup = z
   });
 
 export const createProductSchema = z.object({
-  categoryId: z.int32().positive(),
+  categoryId: idSchema,
   name: name(PRODUCT_NAME_MAX_LENGTH),
   description: text,
   isActive: z.boolean(),
@@ -59,12 +60,11 @@ export type ProductVariantInput = CreateProductRequest["variants"][number];
 export type ProductOptionGroupInput = CreateProductRequest["optionGroups"][number];
 export type ProductOptionValueInput = ProductOptionGroupInput["values"][number];
 
-const id = z.int32().positive();
-const optionalId = { id: id.optional() };
+const optionalId = { id: idSchema.optional() };
 
 // Existing images can be reordered using the ID returned by the detail API.
 const updateImage = z.union([
-  image.extend({ id, objectKey: image.shape.objectKey.optional() }).strict(),
+  image.extend({ id: idSchema, objectKey: image.shape.objectKey.optional() }).strict(),
   image.strict(),
 ]);
 

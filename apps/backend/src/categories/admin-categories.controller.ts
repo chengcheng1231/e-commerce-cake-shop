@@ -1,3 +1,4 @@
+import { categoryIdPipe } from '../common/pipes/id-param.pipe.js';
 import { ERROR_MESSAGES } from '../common/messages/errors.js';
 import {
   BadRequestException,
@@ -7,14 +8,12 @@ import {
   Get,
   HttpCode,
   Param,
-  ParseIntPipe,
   Patch,
   Post,
   UseGuards,
 } from '@nestjs/common';
 import type { CategoryListResponse, CategoryResponse } from '@cake-shop/shared';
 import {
-  categoryIdSchema,
   createCategorySchema,
   updateCategorySchema,
 } from '@cake-shop/shared/schemas/category';
@@ -50,11 +49,9 @@ export class AdminCategoriesController {
 
   @Patch(':id')
   update(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id', categoryIdPipe) id: number,
     @Body() body: unknown,
   ): Promise<CategoryResponse> {
-    this.validateId(id);
-
     const result = updateCategorySchema.safeParse(body);
     if (!result.success) {
       const field = result.error.issues[0].path[0];
@@ -69,14 +66,7 @@ export class AdminCategoriesController {
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
-    this.validateId(id);
+  remove(@Param('id', categoryIdPipe) id: number): Promise<void> {
     return this.categoriesService.remove(id);
-  }
-
-  private validateId(id: number): void {
-    if (!categoryIdSchema.safeParse(id).success) {
-      throw new BadRequestException(ERROR_MESSAGES.category.invalidId);
-    }
   }
 }

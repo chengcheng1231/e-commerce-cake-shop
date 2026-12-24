@@ -177,7 +177,7 @@ describe('Admin Categories (e2e)', () => {
       .patch(route)
       .send({ name: 'Updated Category' })
       .expect(401);
-    for (const id of ['invalid', '0', '-1', '2147483648']) {
+    for (const id of ['invalid', '01', '0', '-1', '2147483648']) {
       await request(app.getHttpServer())
         .patch(`${ENDPOINT}/${id}`)
         .set('Cookie', cookie)
@@ -274,7 +274,7 @@ describe('Admin Categories (e2e)', () => {
     await request(app.getHttpServer())
       .delete(`${ENDPOINT}/${category.id}`)
       .expect(401);
-    for (const id of ['invalid', '0', '-1', '2147483648']) {
+    for (const id of ['invalid', '01', '0', '-1', '2147483648']) {
       await request(app.getHttpServer())
         .delete(`${ENDPOINT}/${id}`)
         .set('Cookie', cookie)

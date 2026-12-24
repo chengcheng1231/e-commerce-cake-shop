@@ -285,7 +285,7 @@ describe('Product Catalog (e2e)', () => {
     await request(app.getHttpServer())
       .get(`${ADMIN_ENDPOINT}/${activeId}`)
       .expect(401);
-    for (const id of ['invalid', '0', '-1', '2147483648']) {
+    for (const id of ['invalid', '01', '0', '-1', '2147483648']) {
       await request(app.getHttpServer())
         .get(`${ADMIN_ENDPOINT}/${id}`)
         .set('Cookie', cookie)
